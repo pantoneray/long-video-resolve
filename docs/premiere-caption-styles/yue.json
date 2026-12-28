@@ -1,0 +1,52 @@
+{
+  "locale": "yue",
+  "source": "Premiere Pro",
+  "status": "reference-only",
+  "raster": [
+    1920,
+    1080
+  ],
+  "tracks": {
+    "C2": {
+      "style": {
+        "language": "zh-Hant",
+        "direction": "ltr",
+        "font_postscript": "MicrosoftYaHei",
+        "font_style": "Regular",
+        "premiere_font_size": 60
+      },
+      "scenes": {
+        "lecture": {
+          "samples": 1317,
+          "dominant_position_count": 1317,
+          "position_field_33": null
+        },
+        "qa": {
+          "samples": 1415,
+          "dominant_position_count": 1415,
+          "position_field_33": null
+        }
+      }
+    }
+  },
+  "raw_style_fields": {
+    "FormattedTextData": {
+      "4": 2,
+      "5": 2,
+      "11": 1,
+      "12": 100,
+      "14": 3,
+      "15": 6,
+      "16": 12,
+      "20": 10
+    },
+    "character": {
+      "8": -20
+    }
+  },
+  "notes": [
+    "仅记录启用的正文字幕轨。字号保留 Premiere 原值。",
+    "位置取各场景最常用设置，个别手调位置不作为通用样式。字段编号为零起算的原生表槽位，null 表示未写入。",
+    "未经检查器核实的样式数值保留原始槽位，不直接换算为达芬奇的字距、描边、阴影或像素坐标。"
+  ]
+}
