@@ -1,0 +1,104 @@
+{
+  "schema": "title-v1",
+  "locale": "sv",
+  "language": "瑞典语",
+  "direction": "ltr",
+  "topic": {
+    "font": "Impact",
+    "style": "Regular",
+    "px": 43,
+    "spacing": 0,
+    "space": 0
+  },
+  "metadata": {
+    "font": "Tw Cen MT",
+    "style": "Regular",
+    "px": 28,
+    "spacing": 0,
+    "space": 0
+  },
+  "speaker": {
+    "font": "Adobe Heiti Std",
+    "style": "R",
+    "px": 32,
+    "spacing": -1,
+    "space": 0,
+    "text": "Undervisning av Khenpo Sodargye"
+  },
+  "gap": 7,
+  "badge": [
+    {
+      "font": "Franklin Gothic Demi",
+      "style": "Regular",
+      "px": 43,
+      "spacing": 4,
+      "space": 0,
+      "text": "AI-genererat"
+    },
+    {
+      "font": "Humanst521 Lt BT",
+      "style": "Light",
+      "px": 28,
+      "spacing": 1.6,
+      "space": 0,
+      "text": "Översättning & läppsynk"
+    },
+    {
+      "font": "Humanst521 Lt BT",
+      "style": "Light",
+      "px": 28,
+      "spacing": 2.5,
+      "space": 0,
+      "text": "Äkta innehåll & scener"
+    }
+  ],
+  "examples": {
+    "short": {
+      "title": "Inre lugn",
+      "venue": "Lund",
+      "date": "12 november 2025",
+      "qa": "Frågestund"
+    },
+    "medium": {
+      "title": "Vägen till lycka",
+      "venue": "Uppsala universitet",
+      "date": "12 november 2025",
+      "qa": "Frågestund"
+    },
+    "long": {
+      "title": "Hur vi finner lugn i vardagen",
+      "venue": "Stockholms universitet",
+      "date": "12 november 2025",
+      "qa": "Frågestund"
+    }
+  },
+  "font_dependencies": [
+    {
+      "family": "Adobe Heiti Std",
+      "style": "R",
+      "postscript": "AdobeHeitiStd-Regular",
+      "face_index": 0,
+      "variation_values": {},
+      "sha256": "1bc0501f5a5f3e733102ed3a3b1e5e5680d6295e9d4dada4786f8f9717477610",
+      "version": "5.015991"
+    },
+    {
+      "family": "Franklin Gothic Demi",
+      "style": "Regular",
+      "postscript": "FranklinGothic-Demi",
+      "face_index": 0,
+      "variation_values": {},
+      "sha256": "cfd1bb2c9b0e8b624952288acf9bdadaa64e52bc846e4720e2f0653359e5b8c5",
+      "version": "2.000000"
+    },
+    {
+      "family": "Humanst521 Lt BT",
+      "style": "Light",
+      "postscript": "Humanist521BT-Light",
+      "face_index": 0,
+      "variation_values": {},
+      "sha256": "17a69765c1829bccec65c2201eba3a9ae2d5f4b8356eedf380178bb491593fac",
+      "version": "1.000015"
+    }
+  ]
+}
