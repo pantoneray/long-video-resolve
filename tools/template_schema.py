@@ -71,13 +71,20 @@ def validate(p):
 
 def validate_data(d,folder):
     keys(d,'schema locale language direction topic metadata speaker badge gap examples'+
+         (' course_badge_text' if folder=='yue' and 'course_badge_text' in d else '')+
          (' font_dependencies' if 'font_dependencies' in d else ''))
     code=d['locale']
     require(d['schema']=='title-v1' and re.fullmatch('[a-z]{2,3}',code) and folder==code and code not in BUILTIN and code not in ('aux','con','nul','prn','cn','zho','chi'),'语种目录或代号无效，内置语言需维护者单独复核')
     text(d['language'])
     require(re.fullmatch(r'[\w \-·（）()]{1,38}',d['language']), '语言名称只写语种名')
     require(d['direction'] in ('ltr','rtl'),'文字方向必须填写 ltr 或 rtl')
-    require(isinstance(d['badge'],list) and len(d['badge'])==3,'角标必须三行')
+    two_lines = code=='yue' and isinstance(d['badge'],list) and len(d['badge'])==2
+    if not two_lines:
+        require(isinstance(d['badge'],list) and len(d['badge'])==3,'角标必须三行，粤语也可用两行')
+    if 'course_badge_text' in d:
+        lines=d['course_badge_text']
+        require(two_lines and isinstance(lines,list) and len(lines)==2,'粤语课程角标需对应两行')
+        for line in lines:text(line)
     num(d['gap'],3,22)
     allowed=core_faces()|font_dependencies(d)
     for i,row in enumerate(style_rows(d)):
