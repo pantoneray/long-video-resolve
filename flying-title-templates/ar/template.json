@@ -1,0 +1,97 @@
+{
+  "schema": "title-v1",
+  "locale": "ar",
+  "language": "阿拉伯语",
+  "direction": "rtl",
+  "topic": {
+    "font": "Cairo",
+    "style": "Bold",
+    "px": 42,
+    "spacing": 0,
+    "space": 0
+  },
+  "metadata": {
+    "font": "Cairo",
+    "style": "Regular",
+    "px": 37,
+    "spacing": 0,
+    "space": 0
+  },
+  "speaker": {
+    "font": "Cairo",
+    "style": "Regular",
+    "px": 38,
+    "spacing": 0,
+    "space": 0,
+    "text": "بتدريس كِنبو سودارغيه"
+  },
+  "badge": [
+    {
+      "font": "Cairo",
+      "style": "Regular",
+      "px": 27,
+      "spacing": 0,
+      "space": 0,
+      "text": "مُنشأ بالذكاء الاصطناعي"
+    },
+    {
+      "font": "Cairo",
+      "style": "Regular",
+      "px": 27,
+      "spacing": 0,
+      "space": 0,
+      "text": "ترجمة ومزامنة الشفاه"
+    },
+    {
+      "font": "Cairo",
+      "style": "Regular",
+      "px": 27,
+      "spacing": 0,
+      "space": 0,
+      "text": "محتوى ومشاهد حقيقية"
+    }
+  ],
+  "gap": 8,
+  "examples": {
+    "short": {
+      "title": "كيف نتعلّم فنّ الإصغاء إلى الآخرين؟",
+      "venue": "قاعة الحوار في جامعة السلام",
+      "date": "08/11/2025",
+      "qa": "جلسة أسئلة وأجوبة"
+    },
+    "medium": {
+      "title": "كيف نُحسن الإصغاء في حياتنا اليومية؟",
+      "venue": "قاعة المحاضرات في جامعة النور",
+      "date": "08/11/2025",
+      "qa": "جلسة أسئلة وأجوبة"
+    },
+    "long": {
+      "title": "كيف يساعدنا الإصغاء على فهم الآخرين؟",
+      "venue": "قاعة محاضرات مركز النور الثقافي",
+      "date": "08/11/2025",
+      "qa": "جلسة أسئلة وأجوبة"
+    }
+  },
+  "font_dependencies": [
+    {
+      "family": "Cairo",
+      "style": "Bold",
+      "postscript": "Cairo-Bold",
+      "face_index": 0,
+      "variation_values": {
+        "2003265652": 700
+      },
+      "sha256": "25f110a0e23e0888db204651cd4f6dabb13ad935d275a4b78365714e83765f91",
+      "version": "3.130005"
+    },
+    {
+      "family": "Cairo",
+      "style": "Regular",
+      "postscript": "Cairo-Regular_Regular",
+      "face_index": 0,
+      "variation_values": {},
+      "sha256": "25f110a0e23e0888db204651cd4f6dabb13ad935d275a4b78365714e83765f91",
+      "version": "3.130005"
+    }
+  ]
+}
