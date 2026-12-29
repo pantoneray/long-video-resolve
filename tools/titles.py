@@ -57,6 +57,9 @@ def plates(d,work,static,base):
         p=static/base['overlays'][role]['path']
         require(digest(p)==base['overlays'][role]['sha256'],'公共模板损坏')
         with Image.open(p) as im:return im.copy()
+    if d['locale']=='es':
+        from fine_oxford import fixed_plates
+        return fixed_plates(d,work)
     if d['locale']=='ja':
         from ja_plates import plates as japanese_plates
         return japanese_plates(d,work,line_images,master,static.parent/'ja-source.json')
@@ -82,6 +85,9 @@ def plates(d,work,static,base):
         return badge
     count=len(d['badge'])
     if d['locale']!='pl':badge=corner(lines[:count])
+    if d['locale']=='ar':
+        from arabic_badge import justified
+        badge=justified(badge,d['badge'])
     course=corner(lines[count:]) if 'course_badge_text' in d else badge
     return dict(corner_target=badge,corner_chinese=zh,course_corner_only=course,
         speaker_target_badge=Image.alpha_composite(left,badge),
@@ -198,6 +204,8 @@ def sample(d,s,cat):
     if cat!='course':
         qa=cat=='qa'
         zh=dict(title='如何理解幸福的意义',venue='耶鲁大学',date='2014/11/10')
+        if code=='es':
+            zh=dict(title='跨文化译传藏传佛教之人生感悟',venue='英国牛津大学',date='2015/10/13')
         job.update(chinese=zh,target=dict(title=s['qa'] if qa else s['title'],venue=s['venue'],date=s['date']))
         text.update(target_course=dict(topic=s['venue'] if qa else s['title'],venue=s['qa'] if qa else s['venue'],date=s['date']),
             chinese_course=dict(topic=zh['venue'] if qa else zh['title'],venue='现场互动' if qa else zh['venue'],date=zh['date']))

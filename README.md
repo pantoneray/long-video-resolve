@@ -1,10 +1,8 @@
-# 长视频粗剪与精剪 · 17 语种整合分支
+# 长视频粗剪与精剪 · 19 语种原生字幕
 
-本分支在 v1.0.2 基础上增加阿拉伯语、印地语、粤语、瑞典语、日语和波兰语飞标及正文样式。下方的 v1.0.2 发布包仍是原版。
+本分支为 integration/native-19-languages。使用本分支代码与单独提供的授权合并字体包。按[同事电脑安装和达芬奇核验](long-video-fine-edit-headless/references/native-19.md)操作。基础 11 种和新增 8 种共核对 280 张飞标，达芬奇原生样片另按 19 个语种逐帧比对。
 
-使用本分支时，在分支根目录用 Python 3.12 安装 `requirements.txt` 中的依赖，再运行 `python tools/install.py --skill-root "<独立的 skills 目录>" --font-resources "<授权合并字体 ZIP>" --title-fonts "<同一个授权合并字体 ZIP>"`。安装器会组装粗剪和精剪。已有正式任务时请使用独立目录。字体不随仓库分发。
-
-安装后查看 `title_languages` 和 `subtitle_languages`，分别核对新增语种飞标及正文字体。原有 11 语种正文仅修改行距。详见[字幕与飞标说明](long-video-fine-edit-headless/references/1229.md)。原生字幕分区仍需在达芬奇中核验。
+下方历史发布包 v1.0.2 不包含本分支的 19 语种整合内容。
 
 ## v1.0.2 公开测试版
 

@@ -2,6 +2,10 @@
 
 先识别当前任务是首次安装、一次性模板接入、日常制作还是更新。只做用户要求的部分。用户只需要提供语种、素材位置和业务判断，不要求她自己操作终端。中文回复，每次说明当前结果和需要她确认的一个动作。
 
+## 19 语种分支
+
+用户指定 19 语种版时，使用本分支根目录和 [19 语种安装步骤](long-video-fine-edit-headless/references/native-19.md)。授权合并字体 ZIP 同时作为基础和补充来源。不要用旧 Release 覆盖本分支。原生像素检查只在独立空白工程运行，禁止切换正在使用的工程。以下首次安装步骤适用于历史发布包。
+
 ## 首次安装与更新
 
 1. 使用 `pantoneray/long-video-resolve` 的正式测试 Release。由 Agent 自行从同一 Release 下载 `long-video-resolve-<版本>.zip` 与 `SHA256SUMS`（例如 v1.0.2 对应 long-video-resolve-v1.0.2.zip），按文件名和 SHA-256 校验安装包，匹配后解压到全新的短路径，Windows 避开过深路径。下载或核对失败时重新获取同版发布附件，仍失败则报告具体原因。不要向用户索要校验文件。保留原版本和环境。不要直接运行开发分支的旧安装命令。检查磁盘、Python 3.12、Node ≥18、FFmpeg/FFprobe 7–9（ass、libx264、ffv1、aac）和可用的达芬奇。macOS 可用 ffmpeg-full。原始媒体只读。

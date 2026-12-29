@@ -67,7 +67,7 @@ class BodyReadback(unittest.TestCase):
                              (1,[0,0,0],[2,-2,3],1))
         with patch('fine_body_headless.pingfang_medium', return_value={'style':'Medium'}):
             self.assertEqual(caption_style('fr', (1920,1080), {}, rc19=True)[0]['chinese_font']['font'],
-                             'PingFang SC')
+                             'Noto Sans SC')
         short = 'et tout ce qui se passe dans le rêve — ces trois éléments existent tous.'
         long = 'Mais dans le bouddhisme tibétain, par exemple pour la pratique effective du tantra,'
         rows = [dict(cue_id=str(i), name=text+'\n中文', start=25*i, end=25*(i+1))

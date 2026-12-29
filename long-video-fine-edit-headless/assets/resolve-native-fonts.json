@@ -1,0 +1,21 @@
+{
+  "version": "21.2.0.6",
+  "faces": {
+    "Poppins|Regular": "707fdc5c8bab57a90061c6a8ed7b70d5ffb82fc810e994e79f90bace890c255a",
+    "Noto Sans SC|Regular": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+    "Arial Unicode MS|Regular": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec",
+    "Hiragino Kaku Gothic Pro|W3": "833776a6fd68e2c71c0c52fd8041195bd3d0a336cdb278170b7ad71c7e1b3475",
+    "Noto Sans Devanagari|Regular": "85a4a9f334aeaf3b9ff7ebf260b82848d8788c283fec07578a19d3fd567e0866",
+    "Microsoft YaHei|Regular": "e4b3b9d058750fb80899c24f68e35beda606ca92694eff0e9f7f91eec7a846aa",
+    "Microsoft YaHei|Light": "2db3f3100589c5795f7917ebc25779d23b69dd19047a963190d9357a5e0dc34c",
+    "Lato|Regular": "e82542aed8293f49fc83c4aaea566b1f6b4fc7a9ab5da11e6fb9bc0973b5324b",
+    "Noto Naskh Arabic|Regular": "ea3dc89317339ef864aef318a2cf461c89b646caf6cf1500361ecb6dd548e800",
+    "Arial|Regular": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+    "Noto Sans SC|Medium": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+    "Sarasa UI SC|Regular": "81fc5857cbc9b05a16a75c7ad3e848032df52dddd29192f14b48d4b449c973f7",
+    "Heebo|Regular": "e9dc1958e6a5aec129ee79f01e9cfb442680b73bf6c72964137daa581a3afd62",
+    "Noto Sans Tamil|Regular": "b842cf068ae3e2b5a2bd04b14d0e7fec74e7742dceadb59df14463f9ea5ca3a0",
+    "Noto Sans Myanmar|Regular": "52189a3758c54cb0f37d6452d029d24a866fb1ef89bab970e320fe72cd7b0741",
+    "Noto Sans|SemiBold": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d"
+  }
+}

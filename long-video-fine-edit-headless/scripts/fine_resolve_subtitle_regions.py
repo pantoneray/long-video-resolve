@@ -75,6 +75,9 @@ def validate_glyph_boxes(cue_id, measurement, line_count, layout, raster):
     require(boxes[-1][3] == round(layout['bottom_px'] * scale),
             f'字幕 {cue_id} 的中文参考底缘不符合排版要求')
     minimum = layout.get('minimum_target_chinese_gap_px')
+    if layout.get('native_sample_1080', {}).get('regions') == 1:
+        require(line_count == 1, '粤语只显示单行，请按语义拆分长句')
+        return
     if layout.get('enforce_gaps'):
         gaps = [next_box[1] - box[3] for box, next_box in zip(boxes, boxes[1:])]
         expected = [round(layout['foreign_gap_px'] * scale)] * (line_count - 2)
@@ -126,6 +129,9 @@ def display_cues(snapshot, plan):
                     f'字幕 {key} 正文与审定版本不符')
         require(previous <= row['start'] < row['end'] <= snapshot['main_frames'],
                 f'字幕 {key} 帧位与审定版本不符')
+        if (layout or {}).get('native_sample_1080', {}).get('regions') == 1:
+            require(count == 1, '粤语只显示单行，请按语义拆分长句')
+            lines = lines[:count]
         if native_limit:
             require_line_length(lines, native_limit, key, row['start'], row['end'])
         grouped = [lines[:count], lines[count:]]
@@ -171,6 +177,15 @@ def region_styles(plan, *, native_layout=None):
     if drop:
         require(0 < drop < target_center - chinese_center, '单行目标语位置须高于中文')
         styles[0]['single_line_position'] = (.5, (target_center - drop) / 1080)
+    sample = placement.get('native_sample_1080')
+    if sample:
+        styles[0]['position'] = (.5, sample['top']/1080)
+        styles[0]['line_spacing'] = sample['spacing']
+        if sample['regions'] == 1:
+            styles[0].pop('single_line_position', None)
+            styles = styles[:1]
+        elif sample['single']:
+            styles[0]['single_line_position'] = (.5, sample['single']/1080)
     return styles
 
 
@@ -203,6 +218,9 @@ def inspect_fonts(resolve, styles, bindings=None):
         if row['actual_sha256'] == row['expected_sha256']:
             row['status'] = 'exact'
             continue
+        if expected.get('strict_native'):
+            row['status'] = 'different-version-or-face'
+            continue
         expected_axes = {str(int.from_bytes(name.encode('ascii'), 'big')): value
                          for name, value in expected['axes'].items()}
         compatible = _is_system_font_path(path) and any(
@@ -211,6 +229,20 @@ def inspect_fonts(resolve, styles, bindings=None):
             and _variations_equal(expected_axes, actual['variation_values']) for actual in parse_font_file(path))
         row['status'] = 'system-compatible' if compatible else 'different-version-or-face'
     return results
+
+
+def native_bindings(styles):
+    # Host files may be TTCs even when an offline shaping face is a standalone TTF.
+    import json
+    root = Path(__file__).resolve().parents[1]
+    key = 'assets/resolve-native-fonts.json'
+    path = root/key
+    require(obs.sha(path) == json.loads((root/'PACKAGE.json').read_bytes())['files'][key],
+            '达芬奇正文字体清单已变更，请重装同版 Skill')
+    pins = json.loads(path.read_bytes())['faces']
+    pairs = {s['family']+'|'+s['face'] for s in styles}
+    require(pairs <= pins.keys(), '原生字幕字形未登记，请检查正式样式版本')
+    return {pair: {'source': {'sha256': pins[pair]}, 'strict_native': True} for pair in pairs}
 
 
 def verify_fonts(resolve, styles, bindings=None):
@@ -293,6 +325,8 @@ def effect_payload(array):
 
 def qt_font(family, face):
     weights = {'regular': 50, 'semibold': 63, 'bold': 75, 'medium': 57, 'light': 25, 'black': 87}
+    if (family, face) == ('Hiragino Kaku Gothic Pro', 'W3'):
+        return data(3, f'{family},9,-1,5,25,0,0,0,0,0,W3'.encode('utf-8'))
     name = face.casefold()
     require(',' not in family and ',' not in face and name in weights, f'不支持的原生字幕字体样式 {family}/{face}')
     if os.name == 'nt' and name not in ('regular', 'bold'):
@@ -381,16 +415,20 @@ def write_regions(source, target, cues, styles, raster, *, a1_effects=None, reso
         require(len(tracks) == 1 and not len(tracks[0].find('LayersVec'))
                 and not len(tracks[0].find('Items')), '新达芬奇时间线的 S1 须为空白轨道')
         base = tracks[0]
-        layer = deepcopy(base)
-        layer.set('DbId', str(uuid4()))
-        layer.insert(list(layer).index(layer.find('LayersVec')), ET.Element('BaseTrack'))
-        layer.find('BaseTrack').text = base.get('DbId')
-        ET.SubElement(base.find('LayersVec'), 'Element').append(layer)
-        for index, track in enumerate((base, layer)):
+        require(len(styles) in (1, 2), '原生区域数量错误')
+        regions = [base]
+        if len(styles) == 2:
+            layer = deepcopy(base)
+            layer.set('DbId', str(uuid4()))
+            layer.insert(list(layer).index(layer.find('LayersVec')), ET.Element('BaseTrack'))
+            layer.find('BaseTrack').text = base.get('DbId')
+            ET.SubElement(base.find('LayersVec'), 'Element').append(layer)
+            regions.append(layer)
+        for index, track in enumerate(regions):
             track.find('SubType').text = '0'
             track.find('UserDefinedName').text = LABELS[index]
             track.find('FieldsBlob').text = track_fields(
-                1 - index, track_effects(styles[index], raster, outside_control=outside_control))
+                len(regions) - 1 - index, track_effects(styles[index], raster, outside_control=outside_control))
             for cue in cues:
                 add_caption(track.find('Items'), cue, index, styles[index], raster,
                             outside_control=outside_control)
@@ -465,7 +503,8 @@ def verify_regions(archive_path, cues, styles, raster, *, resolve_version=None):
     tracks = sequence.findall(ARCHIVE_TRACK)
     require(len(tracks) == 1, '达芬奇时间线须恰有一条原生字幕轨')
     layers = tracks[0].findall(ARCHIVE_LAYERS)
-    require(len(layers) == 1 and layers[0].findtext('BaseTrack') == tracks[0].get('DbId'),
+    require((len(styles) == 1 and not layers) or
+            (len(styles) == 2 and len(layers) == 1 and layers[0].findtext('BaseTrack') == tracks[0].get('DbId')),
             'S1 缺少挂在同一轨道上的独立中文区域')
     for index, track in enumerate([*tracks, *layers]):
         require(track.findtext('UserDefinedName') == LABELS[index], '原生双语字幕区域名称或顺序错误')

@@ -382,7 +382,15 @@ def build_overlay(snapshot, handoff, course, process, profile, review, clean, bu
         static, dynamic = static_title_sources(locale, profile['content_category'], scheduled_roles)
     title_bindings = {}
     title_check = font_check
-    if static and dynamic:
+    oxford = bool(static and locale == 'es')
+    es_layers = {}
+    if oxford and dynamic:
+        from fine_oxford import course_cards
+        require((width, height) == (1920, 1080), '牛津飞标仅支持 1080p')
+        with TemporaryDirectory(dir=clean.parent) as tmp:
+            fitted, es_layers, title_bindings = course_cards(
+                comps, dynamic, category, Path(tmp), runtime)
+    if static and dynamic and not oxford:
         from fine_body_headless import prepare_render_faces
         title_fields = [titles.read_inputs(titles.kind_blocks(comps[kind])[index][2])
                         for kind in sorted(dynamic) for index in range(1, len(titles.KINDS[kind][2])+1)]
@@ -395,7 +403,7 @@ def build_overlay(snapshot, handoff, course, process, profile, review, clean, bu
     layout = {**layout, 'content_category': category, 'locale': locale}
     corner_reference = None if static else adopted_corner_spec(profile)
     corner_evidence = {}
-    if local_fit:
+    if local_fit and not oxford:
         require(runtime and renderer, 'Headless title fitting needs the delivery renderer')
         with TemporaryDirectory(dir=clean.parent) as tmp:
             left_comps = {kind: comps[kind] for kind in dynamic}
@@ -469,7 +477,7 @@ def build_overlay(snapshot, handoff, course, process, profile, review, clean, bu
                 title_samples[kind]={'text':tag+content,'lines':len(text.splitlines()),'frame':first_frames[kind]}
         # Supported vertical white bar from the original RectangleMask geometry.
         rectangle=re.search(r'\b\w+\s*=\s*RectangleMask\s*\{(.*?)\n\s*\},',comp,re.S)
-        if rectangle and kind in dynamic:
+        if rectangle and kind in dynamic and not oxford:
             region=rectangle[1]
             center=re.search(r'Center\s*=\s*Input\s*\{\s*Value\s*=\s*\{\s*([\d.]+),\s*([\d.]+)',region)
             w=re.search(r'Width\s*=\s*Input\s*\{\s*Value\s*=\s*([\d.]+)',region)
@@ -524,9 +532,11 @@ def build_overlay(snapshot, handoff, course, process, profile, review, clean, bu
                     if group:
                         with Image.open(path) as left:
                             layer.alpha_composite(left)
-                    adjusted_bar = (kind in rules['visible_left_roles'] and
+                    if kind in es_layers:
+                        layer.alpha_composite(es_layers[kind])
+                    adjusted_bar = (not oxford and kind in rules['visible_left_roles'] and
                                     normalize_left_title_bar(layer, layout['rc19_left']))
-                    if not group and not adjusted_bar and layer.size == (1920,1080):
+                    if kind not in es_layers and not group and not adjusted_bar and layer.size == (1920,1080):
                         shutil.copyfile(static[kind], path)
                     else:
                         layer.save(path)
@@ -810,6 +820,9 @@ def caption_events(snapshot, style, fonts, cache, used, rate, raster, bottom, ru
             require(display_target_count<=style['max_target_lines']
                     and len(lines)-display_target_count<=style['max_chinese_lines'],
                     f'Subtitle {row["cue_id"]} exceeds the RC19 language line limit')
+        if (layout or {}).get('native_sample_1080', {}).get('regions') == 1:
+            require(display_target_count==1, '粤语要求单行，当前字幕过长，请按语义拆句')
+            lines=lines[:1]
         prepared.append((row,lines,display_target_count))
     glyphs, ink = {}, {}
     staged_geometry_fonts = set()
@@ -865,7 +878,7 @@ def caption_events(snapshot, style, fonts, cache, used, rate, raster, bottom, ru
     for row,lines,display_target_count in prepared:
         if glyphs:
             positions, measured = measure_positions(lines, display_target_count)
-            if flyer_regions and minimum_words:
+            if flyer_regions and minimum_words and len(lines)>1:
                 active = active_flyer_regions(row, flyer_clips, flyer_regions)
                 def clearance(evidence):
                     boxes = evidence.get('styled_boxes', evidence['glyph_boxes'])
@@ -891,6 +904,9 @@ def caption_events(snapshot, style, fonts, cache, used, rate, raster, bottom, ru
             positions = [(width//2,height-bottom-(len(lines)-1-i)*spacing) for i in range(len(lines))]
         original = row['name'].splitlines()
         display = [line[0] for line in lines]
+        # The source still contains Chinese for audit, the screen shows only Cantonese.
+        if (layout or {}).get('native_sample_1080', {}).get('regions') == 1:
+            display = display + original[snapshot['target_line_counts'][str(row['cue_id'])]:]
         if display != original:
             reflow.append({'cue_id':row['cue_id'],'frames':[row['start'],row['end']],
                            'source_lines':original,'display_lines':display,

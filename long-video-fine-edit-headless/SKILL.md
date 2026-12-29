@@ -5,6 +5,8 @@ description: 以已核验的 HeyGen 多语种回片和 handoff.json 进行 RC19 
 
 # Headless 精剪
 
+变更记录 2026-12-29 · 19 语种原生字幕版。换机时按[原生字幕和飞标校验](references/native-19.md)核对字体版本与实际导出帧。粤语仅显示目标语。西语使用正文 A 与牛津飞标 B，阿语角标两端对齐。已核验样例不代替课程审阅。
+
 变更记录 2026-12-29 · 俄语 ru 本地试排。标题、讲者、角标和双语正文共用蒙古语已有字体，详见[俄语样式](references/1229.md#俄语)。其他 17 个语种原样保留。
 
 变更记录 2026-12-29 · 17 语种整合版。正文和角标样张已确认，安装时分别核对飞标与补充正文字体。可在 `scripts/environment_check.py` 的 `title_languages` 与 `subtitle_languages` 查看新增语种状态。原生轨道按[交接说明](references/1229.md)核对。

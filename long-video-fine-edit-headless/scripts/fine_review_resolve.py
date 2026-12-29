@@ -31,7 +31,7 @@ from fine_silence_preferences import (PREFERENCES_POLICY, build_preferences_from
 from fine_timeline_review_prefs import apply_timeline_review_edits
 from fine_dedication_outro import append_outro_to_snapshot
 from fine_title_headless import visible_box
-from fine_resolve_subtitle_regions import (FORMAT, LAYOUT, display_cues, inspect_fonts, region_styles, require_line_length,
+from fine_resolve_subtitle_regions import (FORMAT, LAYOUT, display_cues, inspect_fonts, native_bindings, region_styles, require_line_length,
                                            verify_fonts, verify_regions, write_regions)
 from fine_resolve_a1_curves import A1CurveError, clip_curves, native_curve_effects, use_baked_a1, verify_curve_archive
 from fine_resolve_bins import ensure_language_bins, ensure_media_pool_hierarchy
@@ -396,8 +396,7 @@ def load_sdk_runtime(stack):
 
 
 def check_font_installation(locale):
-    from fine_fonts import load_manifest, selected_faces
-    from resolve_course import sdk
+    from resolve_course import sdk, sdk_lock
 
     registry = load(RC19_SUBTITLE_PROFILES)
     profiles = {**registry['profiles'], **registry.get('additional_profiles',{})}
@@ -406,45 +405,21 @@ def check_font_installation(locale):
     per_language = {code: region_styles({'caption_style': {'settings': local_body_style(profiles[code]['style'])}})
                     for code in codes}
     styles = [style for regions in per_language.values() for style in regions]
-    manifest_path, manifest = load_manifest()
-    include_medium_faces(manifest, [(s['family'], s['face']) for s in styles])
-    for code in codes:
-        for key in ('target_font','chinese_font'):
-            entry=profiles[code]['style'][key].get('binding')
-            if not entry:
-                continue
-            digest=entry['sha256']
-            matches=list((RC19_SUBTITLE_PROFILES.parent/'body-fonts').glob(digest+'.*'))
-            require(len(matches)==1, f"{code} 缺少唯一匹配的正文字体 {entry['postscript']} {digest[:12]}，请用 --title-fonts 提供合并包")
-            src=matches[0]
-            require(obs.sha(src)==digest,'正文配字版本不符')
-            manifest['files'].append(dict(id=digest,path=str(src),sha256=digest))
-            manifest['faces'].append(dict(entry,file_id=digest,languages=[code]))
-    files = {item['id']: item for item in manifest['files']}
-    faces = selected_faces(manifest, required_pairs=[(s['family'], s['face']) for s in styles])
-    bindings = {}
-    for face in faces:
-        source = files[face['file_id']]
-        bindings[f"{face['family']}|{face['style']}"] = {
-            'source': {'sha256': source['sha256'], 'path': str(manifest_path.parent / source['path'])},
-            'postscript': face['postscript'],
-            'axes': {int(key).to_bytes(4, 'big').decode('ascii'): value
-                     for key, value in face.get('variation_values', {}).items()},
-        }
-    with ExitStack() as stack:
+    bindings = native_bindings(styles)
+    with ExitStack() as stack, sdk_lock():
         load_sdk_runtime(stack)
         resolve = sdk()
         active = inspect_fonts(resolve, styles, bindings)
         version = resolve.GetVersionString()
     for row in active:
         pair = (row['family'], row['face'])
-        row['approved_file'] = bindings['|'.join(pair)]['source']['path']
+        row['approved_file'] = row.get('path') if row['status']=='exact' else None
         row['locales'] = [code for code, styles in per_language.items()
                           if any((s['family'], s['face']) == pair for s in styles)]
-    ready = all(row['status'] in ('exact', 'system-compatible') for row in active)
+    ready = all(row['status']=='exact' for row in active)
     return {'status': 'fusion-preflight-passed' if ready else 'blocked', 'resolve_version': version,
             'font_probe': 'Fusion.FontManager', 'editor_font_status': 'pending-editor-confirmation',
-            'editor_check_hint': '剪辑页须核对 R1／R2 轨道检查器的字体系列、字形和实际画面',
+            'editor_check_hint': '剪辑页核对原生字幕字体和实际画面，粤语仅 R1，其余 R1／R2',
             'fonts': active}
 
 
@@ -531,7 +506,7 @@ def set_project_line_limit(project, limit):
 def verify_project_subtitle_limit(project, cues):
     limit = read_project_line_limit(project)
     for cue in cues:
-        require_line_length([*cue['lines'][0], *cue['lines'][1]], limit, cue['cue_id'], cue['start'], cue['end'],
+        require_line_length([text for region in cue['lines'] for text in region], limit, cue['cue_id'], cue['start'], cue['end'],
                             hint='请在 titles.json 填入实际的 resolve_subtitle_line_limit，重跑 5.12 后再导入')
     return limit
 
@@ -738,7 +713,10 @@ def open_review(packet_path, output, *, editor_checks=(), a1_readback=None, targ
             settings = plan['caption_style']['settings']
             project_limit, prior_limit = planned_line_limit(
                 project, settings, cues, importing=not (editor_checks or a1_readback))
-            font_readback = verify_fonts(resolve, styles, plan['caption_style'].get('font_bindings')) if cues else []
+            bindings = plan['caption_style'].get('font_bindings')
+            if cues and plan['caption_style'].get('source') == 'rc19-headless-mapped-profile':
+                bindings = native_bindings(styles)
+            font_readback = verify_fonts(resolve, styles, bindings) if cues else []
             assets = build_assets(packet, snapshot, plan, output/packet_sha[:20]/'titles')
             overlays = {4: [(*row['frames'], bound_file(assets['titles'][row['kind']]))
                             for row in plan['clips']]}

@@ -1,0 +1,104 @@
+{
+  "schema": "title-v1",
+  "locale": "es",
+  "language": "西班牙语",
+  "direction": "ltr",
+  "topic": {
+    "font": "Impact",
+    "style": "Regular",
+    "px": 32.0,
+    "spacing": 0,
+    "space": 0
+  },
+  "metadata": {
+    "font": "Tw Cen MT",
+    "style": "Regular",
+    "px": 30.0,
+    "spacing": 0,
+    "space": 0
+  },
+  "speaker": {
+    "font": "Poppins",
+    "style": "Medium",
+    "px": 34,
+    "spacing": 0,
+    "space": 0,
+    "text": "Enseñado por Khenpo Sodargye"
+  },
+  "badge": [
+    {
+      "font": "Franklin Gothic Demi",
+      "style": "Regular",
+      "px": 25.0,
+      "spacing": 0,
+      "space": 0,
+      "text": "Traducción con IA"
+    },
+    {
+      "font": "Humanst521 Lt BT",
+      "style": "Light",
+      "px": 20.0,
+      "spacing": 0,
+      "space": 0,
+      "text": "Sincronización labial"
+    },
+    {
+      "font": "Humanst521 Lt BT",
+      "style": "Light",
+      "px": 20.0,
+      "spacing": 0,
+      "space": 0,
+      "text": "Contenido real y escenas"
+    }
+  ],
+  "gap": 8,
+  "examples": {
+    "short": {
+      "title": "La paz interior",
+      "venue": "Oxford",
+      "date": "13 de octubre de 2015",
+      "qa": "Preguntas y respuestas"
+    },
+    "medium": {
+      "title": "La importancia de la compasión",
+      "venue": "Universidad de León",
+      "date": "13 de octubre de 2015",
+      "qa": "Preguntas y respuestas"
+    },
+    "long": {
+      "title": "Una reflexión sobre mi vida como maestro y traductor de budismo tibetano",
+      "venue": "Universidad de Oxford",
+      "date": "13 de octubre de 2015",
+      "qa": "Preguntas y respuestas"
+    }
+  },
+  "font_dependencies": [
+    {
+      "family": "Franklin Gothic Demi",
+      "style": "Regular",
+      "postscript": "FranklinGothic-Demi",
+      "face_index": 0,
+      "variation_values": {},
+      "sha256": "cfd1bb2c9b0e8b624952288acf9bdadaa64e52bc846e4720e2f0653359e5b8c5",
+      "version": "2.000000"
+    },
+    {
+      "family": "Humanst521 Lt BT",
+      "style": "Light",
+      "postscript": "Humanist521BT-Light",
+      "face_index": 0,
+      "variation_values": {},
+      "sha256": "17a69765c1829bccec65c2201eba3a9ae2d5f4b8356eedf380178bb491593fac",
+      "version": "1.000015"
+    },
+    {
+      "family": "Poppins",
+      "style": "Medium",
+      "postscript": "Poppins-Medium",
+      "face_index": 0,
+      "variation_values": {},
+      "sha256": "8d909883de81344e0fbcfef30e931872e92d9aeecdf85b6dcf6e0b28c078e98e",
+      "version": "4.003998"
+    }
+  ]
+}
