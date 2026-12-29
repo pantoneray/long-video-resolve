@@ -35,6 +35,9 @@ def line_images(d,work):
             face=faces[row['font']+'|'+row['style']][0]
             line=Line(row['text'],face,row['px'],row['spacing'],400,(),row['space'])
             tag=line.tag(60,60)
+            if d['locale']=='ru' and n in (1,2,3) and row['font']=='PT Serif Caption':
+                # Match the heavier first line in the reference using the shared face.
+                tag=tag[:-1]+r'\3c&HFFFFFF&\bord%.2f}' % (1.05 if n==1 else .32)
             if d['locale'] in ('ja','pl') and 'ink_weight' in row:
                 tag=tag[:-1]+r'\shad0\3c&HFFFFFF&\bord%.3f}'%row['ink_weight']
             ass=overlay.header(1920,1080,'Arial',30,30)+overlay.event(0,1,Fraction(1),'Title',

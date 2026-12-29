@@ -736,8 +736,24 @@ def caption_events(snapshot, style, fonts, cache, used, rate, raster, bottom, ru
     def checked(line, chinese, *, limit_override=None):
         row, path, length, font_index = metrics(line, chinese)
         text, face, size, scale, weight = row
-        return row, path, fits(text,face,size,path,font_index,length,scale,weight,chinese,
-                               limit_override=limit_override)
+        fits_here = fits(text,face,size,path,font_index,length,scale,weight,chinese,
+                         limit_override=limit_override)
+        return display_metrics(row, path, font_index), path, fits_here
+
+    def display_metrics(row, path, font_index):
+        # Match the native em probe on display, including collision reflows.
+        # Leave the size written to Resolve and the current width checks intact.
+        if not layout.get('ass_match_native_em'):
+            return row
+        key = (path, font_index)
+        if key not in em_scales:
+            em_scales[key] = ass_em_scale(path, font_index)
+        text, face, size, scale, weight = row
+        return text, face, round(size * em_scales[key]), scale, weight
+
+    def alternative_row(line):
+        row, path, _, index = metrics(line, False)
+        return display_metrics(row, path, index)
 
     result, cues, prepared = [], [], []
     remaining_layouts = {}
@@ -857,7 +873,7 @@ def caption_events(snapshot, style, fonts, cache, used, rate, raster, bottom, ru
                 if clearance(measured) < minimum_flyer_gap:
                     chinese = lines[display_target_count:]
                     options = remaining_layouts[str(row['cue_id'])]
-                    alternatives = [(row, [*(metrics(line, False)[0] for line in target), *chinese], len(target))
+                    alternatives = [(row, [*(alternative_row(line) for line in target), *chinese], len(target))
                                     for target in options]
                     measure_geometry(alternatives)
                     for _, alternative, count in alternatives:

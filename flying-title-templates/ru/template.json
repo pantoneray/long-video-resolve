@@ -1,0 +1,75 @@
+{
+  "schema": "title-v1",
+  "locale": "ru",
+  "language": "俄语",
+  "direction": "ltr",
+  "topic": {
+    "font": "Phosphate",
+    "style": "Solid",
+    "px": 38.4,
+    "spacing": 0,
+    "space": 0
+  },
+  "metadata": {
+    "font": "PT Mono",
+    "style": "Regular",
+    "px": 26.2,
+    "spacing": 0,
+    "space": 0
+  },
+  "speaker": {
+    "font": "PT Serif Caption",
+    "style": "Regular",
+    "px": 34,
+    "text": "Лекция Кхенпо Содаргье",
+    "spacing": 0,
+    "space": 0
+  },
+  "gap": 8,
+  "badge": [
+    {
+      "font": "PT Serif Caption",
+      "style": "Regular",
+      "px": 48,
+      "text": "Создано ИИ",
+      "spacing": 1,
+      "space": 0
+    },
+    {
+      "font": "PT Serif Caption",
+      "style": "Regular",
+      "px": 25,
+      "text": "ИИ-перевод и липсинк",
+      "spacing": 0.4,
+      "space": 0
+    },
+    {
+      "font": "PT Serif Caption",
+      "style": "Regular",
+      "px": 23,
+      "text": "Контент и сцены реальны",
+      "spacing": 0,
+      "space": 0
+    }
+  ],
+  "examples": {
+    "short": {
+      "title": "Внутренний покой",
+      "venue": "Гарвард",
+      "date": "2017.11.01",
+      "qa": "Диалог"
+    },
+    "medium": {
+      "title": "Как обрести счастье",
+      "venue": "Йельский университет",
+      "date": "2017.11.01",
+      "qa": "Вопросы и ответы"
+    },
+    "long": {
+      "title": "Душевный настрой в эпоху перемен",
+      "venue": "Чикагский университет",
+      "date": "2017.11.01",
+      "qa": "Вопросы и ответы"
+    }
+  }
+}

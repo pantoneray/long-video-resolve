@@ -1,0 +1,29 @@
+{
+  "template_sha256": "213bd65f82bd6dcf8ff4af01f1c5cc0b79cac41d672b4719bfcbce2ab0df4739",
+  "images": {
+    "short-lecture/target_course": "b3ed0534c58021b722e03f7332c9ec935820e132c114dc854cbff4aa9940b603",
+    "short-lecture/speaker": "bad8449ac7ddf4b8a465eec8ed0255b617975908be5c3c3fd80381df30aa8480",
+    "short-lecture/chinese_course": "bef493e18523b5863a02fc097b47c6914935709f4abda5a6e3545cb9620b22bb",
+    "short-qa/target_course": "e97c95140893668a6e0c39048498790b101aacfcb6a724c873daf239e7b1738d",
+    "short-qa/speaker": "bad8449ac7ddf4b8a465eec8ed0255b617975908be5c3c3fd80381df30aa8480",
+    "short-qa/chinese_course": "5ad689d24a93bbdc0d61832d5f5ceb59d8ef4fc302cde84d68db4eccda93ea95",
+    "short-course/target_course": "71cc90b8281865e2f42aeffecb804ef6d53b4aeefa4a5999afca5cc485e75308",
+    "short-course/speaker": "f7a0377d511015a69c398656d9e52c4c315415af29215d6145e5f723cda08e42",
+    "medium-lecture/target_course": "82235ce136bff849eb84a5c0962e7e86f76e74affa1e84a9c516332c8ec755c6",
+    "medium-lecture/speaker": "bad8449ac7ddf4b8a465eec8ed0255b617975908be5c3c3fd80381df30aa8480",
+    "medium-lecture/chinese_course": "bef493e18523b5863a02fc097b47c6914935709f4abda5a6e3545cb9620b22bb",
+    "medium-qa/target_course": "98eb696b614ce23493be5398664fe33def098ce1902c99aa0fa891f249b778b8",
+    "medium-qa/speaker": "bad8449ac7ddf4b8a465eec8ed0255b617975908be5c3c3fd80381df30aa8480",
+    "medium-qa/chinese_course": "5ad689d24a93bbdc0d61832d5f5ceb59d8ef4fc302cde84d68db4eccda93ea95",
+    "medium-course/target_course": "71cc90b8281865e2f42aeffecb804ef6d53b4aeefa4a5999afca5cc485e75308",
+    "medium-course/speaker": "f7a0377d511015a69c398656d9e52c4c315415af29215d6145e5f723cda08e42",
+    "long-lecture/target_course": "2585112917fde38ba16870c9393d22231910f0ca126641875f9ac2342d14d531",
+    "long-lecture/speaker": "bad8449ac7ddf4b8a465eec8ed0255b617975908be5c3c3fd80381df30aa8480",
+    "long-lecture/chinese_course": "bef493e18523b5863a02fc097b47c6914935709f4abda5a6e3545cb9620b22bb",
+    "long-qa/target_course": "cb887e63671f85bec39150e063c0d27583d5e59ab41ad840ad4f8b8ac78dab35",
+    "long-qa/speaker": "bad8449ac7ddf4b8a465eec8ed0255b617975908be5c3c3fd80381df30aa8480",
+    "long-qa/chinese_course": "5ad689d24a93bbdc0d61832d5f5ceb59d8ef4fc302cde84d68db4eccda93ea95",
+    "long-course/target_course": "71cc90b8281865e2f42aeffecb804ef6d53b4aeefa4a5999afca5cc485e75308",
+    "long-course/speaker": "f7a0377d511015a69c398656d9e52c4c315415af29215d6145e5f723cda08e42"
+  }
+}

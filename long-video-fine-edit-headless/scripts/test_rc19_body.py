@@ -23,6 +23,35 @@ class Renderer:
 
 @unittest.skipUnless(shutil.which('ffmpeg'),'requires FFmpeg/libass')
 class BodyReadback(unittest.TestCase):
+    def test_russian_em_preview_and_native_sizes(self):
+        from fine_resolve_subtitle_regions import region_styles
+        style, _ = caption_style('ru', (1920,1080), {}, rc19=True)
+        mn, _ = caption_style('mn', (1920,1080), {}, rc19=True)
+        self.assertNotIn('ass_match_native_em', mn['layout'])
+        native = region_styles({'caption_style': {'settings': style}})
+        self.assertEqual([(v['family'], v['size']) for v in native],
+                         [('Arial Unicode MS',48), ('Noto Sans SC',45)])
+        text = 'Как сохранить спокойствие в эпоху перемен'
+        style.update(caption_locale='ru', minimum_target_first_line_words=3)
+        with tempfile.TemporaryDirectory() as folder:
+            work = Path(folder)
+            faces, _ = prepare_body_fonts(style, {}, work/'source', Renderer(), text+'中文')
+            snap = {'tracks':{'subtitle':[{'cue_id':'1','name':text+'\n中文','start':0,'end':25}]},
+                    'target_line_counts':{'1':1}}
+            for case in ('plain','reflow'):
+                dest = work/case
+                dest.mkdir()
+                proof = []
+                opts = {} if case=='plain' else dict(flyer_regions={'badge':[obstacle]},
+                    flyer_clips=[{'kind':'badge','frames':[0,25]}])
+                ass, _ = caption_events(snap,style,{},{},set(),Fraction(25),(1920,1080),
+                                        40,Renderer(),dest,[],faces,proof,**opts)
+                top = proof[0]['styled_boxes'][0]
+                obstacle = [top[2]-12,top[1],top[2]+12,top[3]]
+                self.assertEqual(proof[0]['gaps_px'], [5] if case=='plain' else [12,5])
+                self.assertEqual(ass.count(r'\fs64'), 2 if case=='plain' else 4)
+                self.assertEqual(ass.count(r'\fs65'), 2)
+
     def test_french_width_and_native_project_limit(self):
         from fine_review_resolve import planned_line_limit, set_project_line_limit
         from fine_resolve_subtitle_regions import region_styles

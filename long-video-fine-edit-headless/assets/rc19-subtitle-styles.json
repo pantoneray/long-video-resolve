@@ -1208,6 +1208,76 @@
           "scale_x": 1
         }
       }
+    },
+    "ru": {
+      "status": "offline-preview",
+      "raster": [
+        1920,
+        1080
+      ],
+      "style": {
+        "font": "Arial Unicode MS",
+        "style": "Regular",
+        "size": 48,
+        "bottom": 0,
+        "line_spacing": -12,
+        "outline": 0,
+        "outline_rgb": [
+          0,
+          0,
+          0
+        ],
+        "shadow_x": 3,
+        "shadow_y": 3,
+        "shadow_blur": 2,
+        "target_font": {
+          "font": "Arial Unicode MS",
+          "style": "Regular",
+          "size": 48,
+          "scale_x": 1,
+          "weight_px": 0
+        },
+        "chinese_font": {
+          "font": "Noto Sans SC",
+          "style": "Regular",
+          "size": 45,
+          "scale_x": 1,
+          "outline": 0,
+          "outline_rgb": [
+            255,
+            255,
+            255
+          ]
+        },
+        "layout": {
+          "bottom_px": 1040,
+          "min_top_px": 700,
+          "max_width_px": 1500,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
+          "native_single_line_drop_px": 26,
+          "centers": [
+            [
+              0.50078125,
+              0.175
+            ],
+            [
+              0.5002604166666667,
+              0.12129629629629629
+            ],
+            [
+              0.5,
+              0.05555555555555555
+            ]
+          ],
+          "enforce_gaps": true,
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview",
+          "native_target_raise_px": -36,
+          "ass_match_native_em": true
+        }
+      },
+      "source_note": "俄语复用蒙古语正文字体和原生字号。1080p 离线预览按字体 em 度量校准，原生分区待实测。"
     }
   }
 }

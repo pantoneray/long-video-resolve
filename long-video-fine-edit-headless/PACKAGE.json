@@ -43,7 +43,7 @@
   "files": {
     ".gitattributes": "abbf2852f8934b1675fd13c2834bdd1b79bc8e55e1620c198576d941852fd34d",
     ".gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
-    "SKILL.md": "2eda93c998ad1c89f2fbea78edab074d86e0b85a91689ab57d62b885a2f17469",
+    "SKILL.md": "c1c17de893c0689fafb07d5992cd9f24597afc6082e922d087913bd7339f9691",
     "VENDOR_SYNC.json": "cddb063d0250c5c05d98cc4692ecfe43a27dcd1bd8cde128dc0972686bcffd34",
     "agents/openai.yaml": "98f5a76dcb520871fe6e85932224ea252b84375ba5f38f05fc591a80bdbaf648",
     "assets/core/ffmpeg-core.js": "b266ab5b952555881dd6310663986994a182acb2b7ff25cf10a25f7a37ac2b21",
@@ -52,7 +52,7 @@
     "assets/ja-source.json": "b85e875ca82da452d30464af84f99dd53dfa02fd90b2887980fa007ac8ad0300",
     "assets/my-target-course.setting": "8457f42b18fee1a8da53410597bfa797fd08d4238127e4fac17323df119dc23c",
     "assets/qa-my-target-course.setting": "8457f42b18fee1a8da53410597bfa797fd08d4238127e4fac17323df119dc23c",
-    "assets/rc19-subtitle-styles.json": "2c9b308f7dab84bf391d308d20719868a4d562b13fdbd76768728153d5ea73e7",
+    "assets/rc19-subtitle-styles.json": "90f284154e997114fcc6524fc95d4109e2ecfa4dd5eb48e5c94b896d5447661f",
     "assets/static-titles/de/overlays/corner-chinese.png": "e868061f01e58a0b6be52da928ff9e83ec474c4807b520ac87a3980a0c9082dd",
     "assets/static-titles/de/overlays/corner-target.png": "55896211e598be1ca143f1dc78520d3ce9f1687f3f580672fdd199fb11006e5c",
     "assets/static-titles/de/overlays/course-corner-only.png": "55896211e598be1ca143f1dc78520d3ce9f1687f3f580672fdd199fb11006e5c",
@@ -109,7 +109,7 @@
     "assets/static-titles/uk/overlays/course-corner-only.png": "5adc9e83f0cdb6c9391ee113c5eebe6c2f539ffc5ad63a1180a3dba75495f73f",
     "assets/static-titles/uk/overlays/course-speaker-chinese-badge.png": "14e32f7231b623e9c45079dc8e468bf386c887fc85b6c75c0c8e614ba9b2744b",
     "assets/static-titles/uk/overlays/speaker-target-badge.png": "1269a55f6c129af9dd08dfd7803a0a8f9ab487a5282e97bf04a8f50c43142068",
-    "references/1229.md": "f86da1bc51915d6425f2b1f9e333d1e2e73d9b50b85b79cf29a2d142c8699e37",
+    "references/1229.md": "6dd1a602da77febdcb8d6a0f7778a10bae76e3a86c961af662213937ed96ec82",
     "references/execution.md": "53365bd9d8ee554050c6e4b92a54a4890d4589d4d5e478a85f1384722ddb92ec",
     "references/flying-titles.md": "4d2608ac4188d34dabeb0d88cf09fc266db04c4262a0a125d95eaefa123b1a3e",
     "references/observability.md": "c7f6eb003bac74c54b6f3ea3fa491530ffde9acdd22bbb12e160d702f6d658b9",
@@ -151,7 +151,7 @@
     "scripts/fine_media.py": "4045da51024f1fb6014eb1cebf6d10a37486a1f412c0c275487370aa79c1502b",
     "scripts/fine_merged_groups.py": "02103efc7bdfeba96cf504e7463d44ae6a8dd45c75f3b8d3625c6afd65d0d7b4",
     "scripts/fine_native_a1.py": "42e4e21066959c4fe3376035bdcdfd277e95b751c1222a0939a8ab179bc37ce6",
-    "scripts/fine_overlay.py": "6b5bfa16ce33fd2e6c268931f9ebd25f214773ebc05f77e994365356aa66431a",
+    "scripts/fine_overlay.py": "129e7f5b52dc6ded1188886dfa675d04dbf54d0cd96b59e409b112cd85a96bfc",
     "scripts/fine_portable_titles.py": "67631b13b703d9a52c2c7d183bf7068066e345911bc811efb5b544b570c20013",
     "scripts/fine_probe.py": "b8c82b16d01adf6107943ea532208990b6c4de75eb1b3c8e7a9e1d7d9e8a8739",
     "scripts/fine_probe_evidence.py": "8824dd46677cdd72e0bd217dad4bd07f4fddf6258b0116fc7f5871d6aa1cd91a",
@@ -193,7 +193,7 @@
     "scripts/test_ja_local.py": "88e85143454ea6ce6d574205d102c9cf917caf5cf5b235da7b8aa7def100ff20",
     "scripts/test_ntsc_cfr_support.py": "46f222ae4d5d8f8dca64f559a4eed78a1859580c4b890d7a2c599ad7b6b7a025",
     "scripts/test_observability.py": "ff1800389430fbde47e6d3edbfbf6da7d0b45e4cc015f3d369275c991cd4415c",
-    "scripts/test_rc19_body.py": "f7aa5cdaf6c868d4de4498cbd1f663d2d9121de08ed086873ffb3acb1381824f",
+    "scripts/test_rc19_body.py": "5224a293c21d6899581970b5cd543dc297d6295ffc6725e64d4108c385da70d9",
     "scripts/test_release_v1_patches.py": "fb86c3ea80a096527f4599cc7c8899482306cf01103ef94f1da6b94aa2da8e85",
     "scripts/test_resolve_bins.py": "81e123cd31c3f848fc9db441eff1a502e82c50bf80222df582a39f697b152c2e",
     "scripts/test_silence_comparison.py": "2a4ee49fb4d99ca7b9c630fa09e481f6135246c801869144f1858ad5b5d30cfc",
@@ -623,5 +623,5 @@
     "layout_source_commit": "84cf04acb48285e792b47b82c7a0dba0ec8208f7"
   },
   "public_build": "v1.0.2-public-test",
-  "integration_revision": "20261229-approved-17-pl04"
+  "integration_revision": "20261229-ru-local-18"
 }
