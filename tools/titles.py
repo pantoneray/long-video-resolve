@@ -20,6 +20,8 @@ def line_images(d,work):
     from fine_runtime import Runtime
     from fine_title_headless import Line
     specs=[d['speaker'],*d['badge']]
+    if 'course_badge_text' in d:
+        specs.extend(dict(row,text=value) for row,value in zip(d['badge'],d['course_badge_text'],strict=True))
     kwargs={}
     if d.get('font_dependencies'):
         kwargs['title_locale']=d['locale']
@@ -56,14 +58,19 @@ def plates(d,work,static,base):
     left.paste((0,0,0,0),(650,0,1920,1080))
     left.alpha_composite(speaker,(50,739))
     zh=master('corner_chinese')
-    badge=blank()
-    y=1067
-    for im in reversed(lines):
-        y-=im.height
-        require(y>=920 and im.width<=312,'角标超限，请核对三行字号和译文')
-        badge.alpha_composite(im,(1904-im.width,y))
-        y-=d['gap']
-    return dict(corner_target=badge,corner_chinese=zh,course_corner_only=badge,
+    def corner(rows):
+        badge=blank()
+        y=1067
+        for im in reversed(rows):
+            y-=im.height
+            require(y>=920 and im.width<=312,'角标超限，请核对字号和译文')
+            badge.alpha_composite(im,(1904-im.width,y))
+            y-=d['gap']
+        return badge
+    count=len(d['badge'])
+    badge=corner(lines[:count])
+    course=corner(lines[count:]) if 'course_badge_text' in d else badge
+    return dict(corner_target=badge,corner_chinese=zh,course_corner_only=course,
         speaker_target_badge=Image.alpha_composite(left,badge),
         course_speaker_chinese_badge=Image.alpha_composite(left,zh))
 
@@ -116,8 +123,13 @@ def build(skill,d,work):
                     changes=fields(row)
                     pack['styles'][kind][key].update(changes)
                 else:
-                    row=d['badge'][i-len(labels)-1]
-                    changes=dict(fields(row),text=row['text'])
+                    index=i-len(labels)-1
+                    if code=='yue' and len(d['badge'])==2 and index==2:
+                        # Preserve the fixed Text+ node graph with an unused third slot.
+                        changes=dict(text='')
+                    else:
+                        row=d['badge'][index]
+                        changes=dict(fields(row),text=row['text'])
                 for attr,value in changes.items():
                     prop,pat=('WordSpacing',t.NUM) if attr=='word_spacing' else t.FIELDS[attr]
                     block,n=re.subn(r'(\b'+prop+r'\s*=\s*Input\s*\{\s*Value\s*=\s*)('+pat+')',

@@ -1,0 +1,104 @@
+{
+  "locale": "hi",
+  "language": "印地语",
+  "direction": "ltr",
+  "topic": {
+    "font": "Nirmala Text",
+    "style": "Bold",
+    "px": 44,
+    "spacing": 0,
+    "space": 0
+  },
+  "metadata": {
+    "font": "Nirmala Text",
+    "style": "Regular",
+    "px": 31,
+    "spacing": 0,
+    "space": 0
+  },
+  "speaker": {
+    "font": "Nirmala Text",
+    "style": "Regular",
+    "px": 44,
+    "spacing": 0,
+    "space": 0,
+    "text": "खेनपो सोदरग्ये द्वारा प्रवचन"
+  },
+  "badge": [
+    {
+      "font": "Nirmala Text",
+      "style": "Bold",
+      "px": 65,
+      "spacing": 0,
+      "space": 0,
+      "text": "AI द्वारा निर्मित"
+    },
+    {
+      "font": "Poppins",
+      "style": "Regular",
+      "px": 29,
+      "spacing": 0,
+      "space": 0,
+      "text": "अनुवाद एवं लिप-सिंक सामग्री"
+    },
+    {
+      "font": "Poppins",
+      "style": "Regular",
+      "px": 29,
+      "spacing": 0,
+      "space": 0,
+      "text": "वास्तविक विषयवस्तु एवं स्थल"
+    }
+  ],
+  "gap": 4,
+  "examples": {
+    "short": {
+      "title": "शांति और करुणा का महत्व",
+      "venue": "दिल्ली विश्वविद्यालय",
+      "date": "5 मई 2024",
+      "qa": "प्रश्नोत्तर सत्र"
+    },
+    "medium": {
+      "title": "दैनिक जीवन में करुणा का अभ्यास",
+      "venue": "बनारस हिन्दू विश्वविद्यालय",
+      "date": "12 अगस्त 2024",
+      "qa": "प्रश्नोत्तर सत्र"
+    },
+    "long": {
+      "title": "हम अपने दैनिक जीवन में करुणा कैसे बढ़ाएँ",
+      "venue": "भारतीय प्रौद्योगिकी संस्थान दिल्ली",
+      "date": "22 अक्टूबर 2024",
+      "qa": "प्रश्नोत्तर सत्र"
+    }
+  },
+  "schema": "title-v1",
+  "font_dependencies": [
+    {
+      "family": "Nirmala Text",
+      "style": "Bold",
+      "postscript": "NirmalaText-Bold",
+      "face_index": 4,
+      "variation_values": {},
+      "sha256": "ad02cdfc06e144ac45f318e8e5a64cbe04c7479d4beb91d25f5a319a466b1767",
+      "version": "1.000000"
+    },
+    {
+      "family": "Nirmala Text",
+      "style": "Regular",
+      "postscript": "NirmalaText",
+      "face_index": 3,
+      "variation_values": {},
+      "sha256": "ad02cdfc06e144ac45f318e8e5a64cbe04c7479d4beb91d25f5a319a466b1767",
+      "version": "1.000000"
+    },
+    {
+      "family": "Poppins",
+      "style": "Regular",
+      "postscript": "Poppins-Regular",
+      "face_index": 0,
+      "variation_values": {},
+      "sha256": "707fdc5c8bab57a90061c6a8ed7b70d5ffb82fc810e994e79f90bace890c255a",
+      "version": "4.003998"
+    }
+  ]
+}

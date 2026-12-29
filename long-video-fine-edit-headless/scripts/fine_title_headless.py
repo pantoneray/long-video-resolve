@@ -74,6 +74,34 @@ class Line:
         return text
 
 
+@dataclass(frozen=True)
+class ArabicHeading(Line):
+    width_percent: float = 100.0
+
+    def tag(self, x, y):
+        return super().tag(x, y)[:-1] + r'\fscx%.4f}' % self.width_percent
+
+
+def fit_arabic_heading(line, natural, target, measure, rules):
+    # Keep a single shaped run. Measure the actual raster, respecting the existing cap.
+    limit = min(target, math.floor(natural * rules['max_width_expansion']))
+    best, width = line, natural
+    lo, hi = 100., 100. * rules['max_width_expansion']
+    for _ in range(14):
+        pct = min(hi, 100. * limit / natural) if _ == 0 else (lo + hi) / 2
+        trial = ArabicHeading(**vars(line), width_percent=pct)
+        visible = dimension(measure(trial))
+        if visible <= limit:
+            if visible > width:
+                best, width = trial, visible
+            if width == limit:
+                break
+            lo = pct
+        else:
+            hi = pct
+    return best
+
+
 def stage_fonts(paths, folder):
     folder.mkdir(exist_ok=True)
     for path in sorted(set(paths)):
@@ -325,6 +353,9 @@ def fit_block(kind, fields, width, height, measure, layout=None):
         heading = fields['topic']
         require(len(heading)==1, f'{kind}: use the approved single-line short title above the metadata')
         metadata = fields['venue']+fields['date']
+        arabic = standard and kind == 'target_course' and layout.get('locale') == 'ar'
+        if arabic:
+            metadata = fields['date'] + fields['venue']
         widths = [dimension(measure(line)) for line in metadata]
         if standard:
             require(len(metadata)==2 and math.isclose(metadata[0].size, metadata[1].size),
@@ -351,7 +382,10 @@ def fit_block(kind, fields, width, height, measure, layout=None):
             if qa_card and target > math.floor(natural * geometry["max_width_expansion"]):
                 geometry = qa_geometry(layout, kind, original.text)
             bounded_shortfall = qa_card or (target > natural * geometry['max_width_expansion'] + 1)
-            if bounded_shortfall and target > natural:
+            if arabic and target > natural:
+                line = fit_arabic_heading(line, natural, target, measure, geometry)
+                bounded_shortfall = dimension(measure(line)) < target
+            elif bounded_shortfall and target > natural:
                 line = fit_venue(line, natural, target, measure, geometry, ceiling=ceiling)
             elif target > natural + 1:
                 require(target <= natural * geometry['max_width_expansion'] + 1,

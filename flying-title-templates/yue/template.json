@@ -1,0 +1,82 @@
+{
+  "schema": "title-v1",
+  "locale": "yue",
+  "language": "粤语",
+  "direction": "ltr",
+  "topic": {
+    "font": "Adobe Heiti Std",
+    "style": "R",
+    "px": 39,
+    "spacing": 0,
+    "space": 0
+  },
+  "metadata": {
+    "font": "Microsoft YaHei",
+    "style": "Light",
+    "px": 25,
+    "spacing": 0,
+    "space": 0
+  },
+  "speaker": {
+    "font": "Adobe Heiti Std",
+    "style": "R",
+    "px": 35,
+    "spacing": 0,
+    "space": 0,
+    "text": "索達吉堪布宣講"
+  },
+  "badge": [
+    {
+      "font": "Microsoft YaHei",
+      "style": "Light",
+      "px": 24,
+      "spacing": 0,
+      "space": 0,
+      "text": "翻譯與口型由AI生成"
+    },
+    {
+      "font": "Microsoft YaHei",
+      "style": "Light",
+      "px": 24,
+      "spacing": 0,
+      "space": 0,
+      "text": "內容及場景均為真實"
+    }
+  ],
+  "gap": 9,
+  "examples": {
+    "short": {
+      "title": "專心聆聽",
+      "venue": "明志堂",
+      "date": "2025/11/08",
+      "qa": "現場互動"
+    },
+    "medium": {
+      "title": "如何在日常生活中用心聆聽",
+      "venue": "明志文化中心演講廳",
+      "date": "2025/11/08",
+      "qa": "現場互動"
+    },
+    "long": {
+      "title": "從日常對話學習用心聆聽與理解他人",
+      "venue": "明志文化交流中心主樓多用途演講廳",
+      "date": "2025/11/08",
+      "qa": "現場互動"
+    }
+  },
+  "course_badge_text": [
+    "翻譯及口形由AI生成",
+    "內容及場景均屬真實"
+  ],
+  "font_dependencies": [
+    {
+      "family": "Adobe Heiti Std",
+      "style": "R",
+      "postscript": "AdobeHeitiStd-Regular",
+      "face_index": 0,
+      "variation_values": {},
+      "sha256": "1bc0501f5a5f3e733102ed3a3b1e5e5680d6295e9d4dada4786f8f9717477610",
+      "version": "5.015991"
+    }
+  ]
+}

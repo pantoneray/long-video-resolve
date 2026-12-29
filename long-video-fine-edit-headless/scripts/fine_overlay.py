@@ -298,7 +298,7 @@ def static_title_sources(locale, category, kinds):
     return sources, dynamic
 
 
-def verify_qa_title_rows(fitted, review, *, scheduled_roles=None):
+def verify_qa_title_rows(fitted, review, *, scheduled_roles=None, locale=None):
     from fine_content_category import qa_target_venue, qa_venue_name
     from fine_title_source import chinese_date, chinese_fields
 
@@ -321,8 +321,10 @@ def verify_qa_title_rows(fitted, review, *, scheduled_roles=None):
              if field['visible_px'][1] >= top - 1 and field['visible_px'][3] <= bottom + 1]
             for _, top, _, bottom in rows
         ]
-        require([[field['text'] for field in row] for row in visible] == [[first_line], [second_line, date]],
-                f'{role}: 问答飞标行序须为「{first_line}」／「{second_line}＋{date}」')
+        rtl_ar = role == 'target_course' and locale == 'ar'
+        bottom_row = [date, second_line] if rtl_ar else [second_line, date]
+        require([[field['text'] for field in row] for row in visible] == [[first_line], bottom_row],
+                f'{role}: 问答飞标行序须为「{first_line}」／「{bottom_row[0]}＋{bottom_row[1]}」')
         edges = [(row[0]['visible_px'][0], max(field['visible_px'][2] for field in row))
                  for row in visible]
         left, right = zip(*edges, strict=True)
@@ -399,7 +401,7 @@ def build_overlay(snapshot, handoff, course, process, profile, review, clean, bu
                                        header,event,escaped,Path(tmp),layout)
             used.update(files)
     if category == 'qa':
-        plan['qa_title_row_check'] = verify_qa_title_rows(fitted, review, scheduled_roles=scheduled_roles)
+        plan['qa_title_row_check'] = verify_qa_title_rows(fitted, review, scheduled_roles=scheduled_roles, locale=locale)
         plan['qa_title_verified_roles'] = sorted(scheduled_roles & {'target_course', 'chinese_course'})
     groups = {}
     first_frames = {}
