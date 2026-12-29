@@ -1,5 +1,9 @@
 # 长视频粗剪与精剪 · 19 语种原生字幕
 
+**开始使用**　[复制更新指令给 AI](docs/update.md)　·　[查看图文手册（PDF）](docs/guide-19.pdf)
+
+本分支可与独立的长视频制作助手 1.2.2 配合使用。需要同步时，从[调度平台](https://platform.nectarocean.com)的「设置 → 本地助手」获取助手。只在本机剪辑可跳过平台。每次更新任务状态都要单独确认。
+
 本分支为 integration/native-19-languages。使用本分支代码与单独提供的授权合并字体包。按[同事电脑安装和达芬奇核验](long-video-fine-edit-headless/references/native-19.md)操作。基础 11 种和新增 8 种共核对 280 张飞标，达芬奇原生样片另按 19 个语种逐帧比对。
 
 下方历史发布包 v1.0.2 不包含本分支的 19 语种整合内容。
