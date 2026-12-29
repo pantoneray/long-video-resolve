@@ -1,0 +1,160 @@
+{
+  "locale": "ja",
+  "status": "local-shared-template",
+  "speaker": {
+    "track": "V4",
+    "timecode": "00:29:20:00",
+    "xy": [
+      45.94,
+      728.99
+    ],
+    "scale": 133.33,
+    "rail": "white",
+    "lines": [
+      [
+        "ケンポ・ソダジの法話",
+        "Impact",
+        31,
+        65
+      ],
+      [
+        "索达吉堪布宣讲",
+        "Tw Cen MT Regular",
+        23,
+        100
+      ]
+    ]
+  },
+  "zh": {
+    "track": "V3",
+    "timecode": "00:29:20:00",
+    "xy": [
+      1650.6,
+      1023.97
+    ],
+    "scale": 150.72,
+    "lines": [
+      [
+        "翻译与口型由AI生成",
+        "Microsoft YaHei Light",
+        19,
+        0
+      ],
+      [
+        "内容及场景均为真实",
+        "Microsoft YaHei Light",
+        19,
+        0
+      ]
+    ]
+  },
+  "ja": {
+    "track": "V3",
+    "timecode": "00:26:00:00",
+    "xy": [
+      1634.74,
+      1028.95
+    ],
+    "scale": 213.73,
+    "lines": [
+      [
+        "AI生成された",
+        "Franklin Gothic Demi",
+        [
+          23,
+          22
+        ],
+        -50
+      ],
+      [
+        "翻訳とリップシンク",
+        "Calibri",
+        13,
+        40
+      ],
+      [
+        "実写コンテンツとシーン",
+        "Calibri",
+        13,
+        -160
+      ]
+    ]
+  },
+  "motion": "沿用公共 V4 飞标切换淡化，每侧 0.25 秒，短片段按帧调整。原始坐标只作文字层参数留档。",
+  "body": {
+    "postscript": "HiraKakuPro-W3",
+    "size": 42,
+    "tracking": -20,
+    "alignment": "bottom-center",
+    "order": [
+      "ja",
+      "zh"
+    ]
+  },
+  "timing": {
+    "hiragana_per_second": 7,
+    "exclude": [
+      "whitespace",
+      "punctuation"
+    ],
+    "original_sound": [
+      "藏文传承",
+      "饮水"
+    ]
+  },
+  "reference": {
+    "rail": "de/speaker_target_badge",
+    "speaker": "de/speaker_target_badge",
+    "zh": "de/corner_chinese",
+    "ja": "2026-12-29-03",
+    "timing": "fine_video_fades.title_fades",
+    "japanese_face": "HiraKakuPro-W3",
+    "chinese_face": "MicrosoftYaHeiLight",
+    "latin_face": "TwCenMT-Regular"
+  },
+  "badge_layout": {
+    "sample_size": [
+      558,
+      270
+    ],
+    "raster": [
+      1920,
+      1080
+    ],
+    "origin": [
+      1689,
+      977
+    ],
+    "supersample": 4,
+    "runs": [
+      {
+        "px": 50,
+        "spacing": -1.95,
+        "edge": 0,
+        "x4": 0,
+        "y4": 0
+      },
+      {
+        "px": 45.65,
+        "spacing": -1.1,
+        "edge": 0.64,
+        "x4": 146,
+        "y4": 4
+      },
+      {
+        "px": 27.32,
+        "spacing": 1.25,
+        "edge": 0.57,
+        "x4": 0,
+        "y4": 158
+      },
+      {
+        "px": 27.48,
+        "spacing": -3.57,
+        "edge": 0.65,
+        "x4": 1,
+        "y4": 269
+      }
+    ]
+  }
+}

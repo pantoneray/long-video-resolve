@@ -34,8 +34,11 @@ def line_images(d,work):
         for n,row in enumerate(specs):
             face=faces[row['font']+'|'+row['style']][0]
             line=Line(row['text'],face,row['px'],row['spacing'],400,(),row['space'])
+            tag=line.tag(60,60)
+            if d['locale'] in ('ja','pl') and 'ink_weight' in row:
+                tag=tag[:-1]+r'\shad0\3c&HFFFFFF&\bord%.3f}'%row['ink_weight']
             ass=overlay.header(1920,1080,'Arial',30,30)+overlay.event(0,1,Fraction(1),'Title',
-                     line.tag(60,60)+line.content(overlay.escaped),1)
+                     tag+line.content(overlay.escaped),1)
             file=f'row-{n}.png'
             bounds=raster.render(None,work,[1920,1080],ass,file)
             require(bounds and min(bounds)>0 and bounds[2]<1920 and bounds[3]<1080,'固定文案溢出')
@@ -46,13 +49,20 @@ def line_images(d,work):
         raster.close()
 
 def plates(d,work,static,base):
-    speaker,*lines=line_images(d,work)
-    require(speaker.width<=588 and speaker.height<=31,'讲者超限。请核对原字号、字距和短译。')
     def blank():return Image.new('RGBA',(1920,1080))
     def master(role):
         p=static/base['overlays'][role]['path']
         require(digest(p)==base['overlays'][role]['sha256'],'公共模板损坏')
         with Image.open(p) as im:return im.copy()
+    if d['locale']=='ja':
+        from ja_plates import plates as japanese_plates
+        return japanese_plates(d,work,line_images,master,static.parent/'ja-source.json')
+    if d['locale']=='pl':
+        from pl_plates import polish_plate
+        speaker,badge=polish_plate(d,work,line_images)
+    else:
+        speaker,*lines=line_images(d,work)
+    require(speaker.width<=588 and speaker.height<=31,'讲者超限。请核对原字号、字距和短译。')
     left=master('speaker_target_badge')
     left.paste((0,0,0,0),(44,0,1920,773))
     left.paste((0,0,0,0),(650,0,1920,1080))
@@ -68,7 +78,7 @@ def plates(d,work,static,base):
             y-=d['gap']
         return badge
     count=len(d['badge'])
-    badge=corner(lines[:count])
+    if d['locale']!='pl':badge=corner(lines[:count])
     course=corner(lines[count:]) if 'course_badge_text' in d else badge
     return dict(corner_target=badge,corner_chinese=zh,course_corner_only=course,
         speaker_target_badge=Image.alpha_composite(left,badge),
@@ -238,6 +248,9 @@ def execute(a):
         if a.command=='integrate':
             require((original.parent.parent/'.staged-pair').is_file() and original.parent.name=='skills','只允许在安装器的临时副本中整合')
             skill=original
+            from body_fonts import stage_body_fonts
+            for missing in stage_body_fonts(skill,a.title_fonts,a.previous_skill):
+                print('缺少补充正文字体 '+missing[:12]+'，请用 --title-fonts 提供合并包',file=sys.stderr)
             jobs=sorted((ROOT/BASE).glob('*/template.json'))
         else:
             require(a.template and a.out and not a.out.exists(),'需要模板路径与全新的 --out 目录')
@@ -260,4 +273,10 @@ def execute(a):
             status[code]=dict(status='verified',images=24)
         if a.command=='integrate':
             save(skill/'assets/title-status.json',status)
+            package=load(skill/'PACKAGE.json')
+            for path in [skill/'assets/title-status.json',*(skill/'assets/title-fonts').rglob('*.ttf'),
+                         *(skill/'assets/body-fonts').glob('*')]:
+                if path.is_file():
+                    package['files'][path.relative_to(skill).as_posix()]=digest(path)
+            save(skill/'PACKAGE.json',package)
 if __name__=='__main__':main()

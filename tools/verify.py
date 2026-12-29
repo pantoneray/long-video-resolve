@@ -29,7 +29,8 @@ def render(skill,case,dest,custom=False):
     review={'text':text,'translation_source':{'fields':fields,'language':code,
         'chinese_fields':dict(job.get('chinese',{}),speaker='索达吉堪布宣讲'),
         'course':{'content':'问答' if category=='qa' else category}}}
-    if custom:
+    profiles=json.loads((skill/'assets/rc19-subtitle-styles.json').read_bytes())
+    if custom and code not in profiles.get('additional_profiles',{}):
         # Only an empty test track. Never write a subtitle profile to a skill.
         review.update(subtitle_style=dict(font='Arial',style='Regular',size=32,bottom=40,line_spacing=1),
                       subtitle_style_evidence='empty synthetic preview track only')

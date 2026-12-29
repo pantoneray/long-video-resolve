@@ -133,7 +133,7 @@ class BodyReadback(unittest.TestCase):
             boxes = [ink_box(mask) for mask in matte_boxes(Renderer(),my,(1920,1080),
                             header(1920,1080,'Noto Sans SC',45,40),bare)]
             self.assertEqual([list(box) for box in boxes],proof['glyph_boxes'])
-            self.assertEqual([b[1]-a[3] for a,b in zip(boxes,boxes[1:])],[10,8])
+            self.assertEqual([b[1]-a[3] for a,b in zip(boxes,boxes[1:])],[12,5])
             self.assertEqual(boxes[-1][3],1040)
 
     def test_em_compensated_width_wraps_overflowing_tamil_and_myanmar(self):

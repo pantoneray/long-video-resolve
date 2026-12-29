@@ -116,3 +116,56 @@ class LocalizedTitleTests(unittest.TestCase):
                         else:
                             left = 149 if code == 'fr' else 121
                             self.assertEqual(crop.getbbox(), (left, 88, 304, 167))
+
+    def test_arabic_standard_and_nonstandard_qa_alignment(self):
+        from fine_overlay import verify_qa_title_rows
+        from fine_title_headless import ArabicHeading
+        rules = json.loads((titles.ASSETS.parent/'layout-constraints.json').read_text('utf8'))['left']
+        widths = {'قاعة النور': 180, 'جلسة أسئلة وأجوبة': 210, '08/11/2025': 140}
+        def measure(line):
+            base = widths[line.text]
+            pct = getattr(line, 'width_percent', 100.0)
+            w = round(base * pct / 100.0) + round((len(line.text) - 1) * line.spacing)
+            return 32, 32, 32 + w, 32 + int(line.size * 0.70)
+        fields = {
+            'topic': [Line('قاعة النور', 'Cairo', 42, 0, 400)],
+            'venue': [Line('جلسة أسئلة وأجوبة', 'Cairo', 37, 0, 400)],
+            'date': [Line('08/11/2025', 'Cairo', 37, 0, 400)],
+        }
+        review = {'translation_source': {
+            'language': 'ar',
+            'fields': {'title': 'جلسة أسئلة وأجوبة', 'venue': 'قاعة النور', 'date': '08/11/2025', 'speaker': 'بتدريس كِنبو سودارغيه'},
+            'chinese_fields': {'topic': '现场互动', 'venue': '耶鲁大学', 'date': '2025/11/08', 'speaker': '索达吉堪布宣讲'},
+            'course': {'content': '问答'},
+        }}
+
+        # Standard layout: Arabic target_course uses single-run ArabicHeading (spacing=0) and date on the left.
+        std_layout = dict(headless_rc19_layout=True, locale='ar', content_category='qa', rc19_left=rules)
+        placed, rows, _ = fit_block('target_course', fields, 1920, 1080, measure, std_layout)
+        heading_line = placed[2][1]
+        self.assertIsInstance(heading_line, ArabicHeading)
+        self.assertEqual(heading_line.spacing, 0)
+        self.assertLessEqual(heading_line.width_percent, 165.0)
+        self.assertEqual([placed[0][0].text, placed[1][0].text], ['08/11/2025', 'جلسة أسئلة وأجوبة'])
+        fitted_std = {'target_course': {
+            'rows': rows,
+            'fields': [{'text': orig.text, 'visible_px': box} for orig, _, _, _, box in placed],
+        }}
+        self.assertEqual(
+            verify_qa_title_rows(fitted_std, review, scheduled_roles={'target_course'}, locale='ar', standard_layout=True),
+            'source-and-visible-rows-verified',
+        )
+
+        # Non-standard layout: Arabic target_course keeps venue-left / date-right and verifier matches.
+        widths['قاعة النور'] = 360
+        nonstd_layout = dict(headless_rc19_layout=False, locale='ar', content_category='qa')
+        placed_ns, rows_ns, _ = fit_block('target_course', fields, 1920, 1080, measure, nonstd_layout)
+        self.assertEqual([placed_ns[0][0].text, placed_ns[1][0].text], ['جلسة أسئلة وأجوبة', '08/11/2025'])
+        fitted_ns = {'target_course': {
+            'rows': rows_ns,
+            'fields': [{'text': orig.text, 'visible_px': box} for orig, _, _, _, box in placed_ns],
+        }}
+        self.assertEqual(
+            verify_qa_title_rows(fitted_ns, review, scheduled_roles={'target_course'}, locale='ar', standard_layout=False),
+            'source-and-visible-rows-verified',
+        )

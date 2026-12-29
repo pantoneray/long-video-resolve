@@ -399,7 +399,8 @@ def check_font_installation(locale):
     from fine_fonts import load_manifest, selected_faces
     from resolve_course import sdk
 
-    profiles = load(RC19_SUBTITLE_PROFILES)['profiles']
+    registry = load(RC19_SUBTITLE_PROFILES)
+    profiles = {**registry['profiles'], **registry.get('additional_profiles',{})}
     require(locale == 'all' or locale in profiles, f'未知的字幕语种代码：{locale}')
     codes = list(profiles) if locale == 'all' else [locale]
     per_language = {code: region_styles({'caption_style': {'settings': local_body_style(profiles[code]['style'])}})
@@ -407,6 +408,18 @@ def check_font_installation(locale):
     styles = [style for regions in per_language.values() for style in regions]
     manifest_path, manifest = load_manifest()
     include_medium_faces(manifest, [(s['family'], s['face']) for s in styles])
+    for code in codes:
+        for key in ('target_font','chinese_font'):
+            entry=profiles[code]['style'][key].get('binding')
+            if not entry:
+                continue
+            digest=entry['sha256']
+            matches=list((RC19_SUBTITLE_PROFILES.parent/'body-fonts').glob(digest+'.*'))
+            require(len(matches)==1, f"{code} 缺少唯一匹配的正文字体 {entry['postscript']} {digest[:12]}，请用 --title-fonts 提供合并包")
+            src=matches[0]
+            require(obs.sha(src)==digest,'正文配字版本不符')
+            manifest['files'].append(dict(id=digest,path=str(src),sha256=digest))
+            manifest['faces'].append(dict(entry,file_id=digest,languages=[code]))
     files = {item['id']: item for item in manifest['files']}
     faces = selected_faces(manifest, required_pairs=[(s['family'], s['face']) for s in styles])
     bindings = {}
@@ -454,10 +467,11 @@ def native_inputs(packet_path):
                        if abugida else
                        type(line_limit) is int and 1 <= line_limit <= NATIVE_SUBTITLE_CHARACTERS_PER_LINE)
         require(settings.get('minimum_target_first_line_words') == MIN_TARGET_FIRST_LINE_WORDS
-                and layout.get('minimum_target_chinese_gap_px') == MIN_TARGET_CHINESE_GAP_PX
+                and (layout.get('minimum_target_chinese_gap_px') == MIN_TARGET_CHINESE_GAP_PX or (layout.get('gap_basis')=='fill' and layout.get('enforce_gaps')))
                 and valid_limit,
                 '此审阅包缺少第一行词数、双语可见间距或原生行长校验，请重跑 5.12')
-        profiles = load(RC19_SUBTITLE_PROFILES)['profiles']
+        registry = load(RC19_SUBTITLE_PROFILES)
+        profiles = {**registry['profiles'], **registry.get('additional_profiles',{})}
         profile = profiles.get(settings.get('caption_locale'))
         if profile:
             # Older 5.12 results still supply their approved text and fonts.
@@ -479,7 +493,7 @@ def native_inputs(packet_path):
         bindings = caption_style.get('font_bindings') or {}
         require(all(f"{style['family']}|{style['face']}" in bindings for style in styles),
                 '原生双语分区缺少核定字体文件记录，请重跑 5.12')
-        if layout.get('enforce_gaps'):
+        if settings.get('caption_locale')=='my' and layout.get('enforce_gaps'):
             require(styles[0]['size'] == profiles['my']['style']['target_font']['size'],
                     '缅语字号已更新，请重跑 5.12 重算字形和位置')
     return packet, snapshot, plan, packet_sha, display_cues(snapshot, plan), styles
@@ -954,7 +968,8 @@ def open_review(packet_path, output, *, editor_checks=(), a1_readback=None, targ
 
 
 def comparison_styles(language_code):
-    profiles = load(RC19_SUBTITLE_PROFILES)['profiles']
+    registry = load(RC19_SUBTITLE_PROFILES)
+    profiles = {**registry['profiles'], **registry.get('additional_profiles',{})}
     profile = profiles.get(language_code) or profiles['en']
     style_settings = local_body_style(profile['style'])
     return region_styles({'caption_style': {'settings': style_settings}}), style_settings

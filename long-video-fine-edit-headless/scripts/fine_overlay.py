@@ -161,6 +161,8 @@ def caption_style(locale, raster, review, style_path=None, *, rc19=False):
         source = RC19_SUBTITLE_PROFILES
         standard = json.loads(source.read_text(encoding='utf-8'))
         entry = standard['profiles'].get(locale)
+        if not entry:
+            entry = standard.get('additional_profiles',{}).get(locale)
         if entry and tuple(entry['raster']) == raster:
             settings = local_body_style(entry['style'])
             if style_path:
@@ -298,7 +300,7 @@ def static_title_sources(locale, category, kinds):
     return sources, dynamic
 
 
-def verify_qa_title_rows(fitted, review, *, scheduled_roles=None, locale=None):
+def verify_qa_title_rows(fitted, review, *, scheduled_roles=None, locale=None, standard_layout=False):
     from fine_content_category import qa_target_venue, qa_venue_name
     from fine_title_source import chinese_date, chinese_fields
 
@@ -321,7 +323,7 @@ def verify_qa_title_rows(fitted, review, *, scheduled_roles=None, locale=None):
              if field['visible_px'][1] >= top - 1 and field['visible_px'][3] <= bottom + 1]
             for _, top, _, bottom in rows
         ]
-        rtl_ar = role == 'target_course' and locale == 'ar'
+        rtl_ar = bool(standard_layout) and role == 'target_course' and locale == 'ar'
         bottom_row = [date, second_line] if rtl_ar else [second_line, date]
         require([[field['text'] for field in row] for row in visible] == [[first_line], bottom_row],
                 f'{role}: 问答飞标行序须为「{first_line}」／「{bottom_row[0]}＋{bottom_row[1]}」')
@@ -363,7 +365,7 @@ def build_overlay(snapshot, handoff, course, process, profile, review, clean, bu
                  'native_characters_per_line': (
                      None if (style.get('layout', {}).get('native_width_mode') == 'font-advance' or locale in ('my', 'ta'))
                      else min(project_limit, NATIVE_SUBTITLE_CHARACTERS_PER_LINE))}
-        if 'layout' in style:
+        if 'layout' in style and style['layout'].get('gap_basis')!='fill':
             style['layout'] = {**style['layout'], 'minimum_target_chinese_gap_px': MIN_TARGET_CHINESE_GAP_PX}
     size=round(style['size']*height/1080)
     bottom=round(style['bottom']*height/1080)
@@ -401,7 +403,9 @@ def build_overlay(snapshot, handoff, course, process, profile, review, clean, bu
                                        header,event,escaped,Path(tmp),layout)
             used.update(files)
     if category == 'qa':
-        plan['qa_title_row_check'] = verify_qa_title_rows(fitted, review, scheduled_roles=scheduled_roles, locale=locale)
+        plan['qa_title_row_check'] = verify_qa_title_rows(
+            fitted, review, scheduled_roles=scheduled_roles, locale=locale,
+            standard_layout=bool(layout.get('headless_rc19_layout')))
         plan['qa_title_verified_roles'] = sorted(scheduled_roles & {'target_course', 'chinese_course'})
     groups = {}
     first_frames = {}
@@ -598,7 +602,19 @@ def caption_events(snapshot, style, fonts, cache, used, rate, raster, bottom, ru
             c_font, c_path, c_chars, c_face = cache[(c_alias, 'Regular', t_size)]
             fallback_info = (c_font, c_path, c_chars, c_face)
 
+    zh_pair = None
+    if body_faces and 'zh_missing_glyphs' in style:
+        def read_face(spec):
+            alias,ref=body_faces[spec['font']+'|'+spec['style']]
+            size=round(spec['size']*height/1080)
+            font_check({alias+'|Regular':ref},alias,'Regular',size,' ',cache)
+            return cache[(alias,'Regular',size)]
+        zh_pair = tuple(read_face(style[k]) for k in ('chinese_font','zh_missing_glyphs'))
     def render_text(text, face, chinese):
+        if chinese and zh_pair:
+            primary, fallback=zh_pair
+            return ''.join(escaped(c) if ord(c) in primary[2] or c.isspace() else
+                (r'{\fn%s}%s{\fn%s}' % (fallback[3],escaped(c),face)) for c in text)
         if chinese or target_cmap is None or fallback_info is None:
             return escaped(text)
         _, _, fb_chars, fb_face = fallback_info
@@ -623,6 +639,9 @@ def caption_events(snapshot, style, fonts, cache, used, rate, raster, bottom, ru
 
     def line_events(text, face, size, x, y, a, b, frame_rate, scale=1, weight=0, chinese=False):
         content = render_text(text, face, chinese)
+        tracking = style.get('chinese_font' if chinese else 'target_font',{}).get('tracking',0)
+        if tracking and (chinese or style["target_font"]["font"]!="Noto Naskh Arabic"):
+            content = (r'{\fsp%.4f}' % (size*tracking/1000)) + content
         if 'shadow_blur' not in style:
             tag = r'{\an2\pos(%d,%d)\xshad3\yshad3\blur1\fn%s\fs%g}' % (x,y,face,size)
             return event(a,b,frame_rate,'Caption',tag+content,2)
@@ -665,6 +684,9 @@ def caption_events(snapshot, style, fonts, cache, used, rate, raster, bottom, ru
         if not chinese and fallback_info is not None and fallback_info[1] not in staged:
             stage_fonts([fallback_info[1]], work/'fonts')
             staged.add(fallback_info[1])
+        if chinese and zh_pair and zh_pair[1][1] not in staged:
+            stage_fonts([zh_pair[1][1]],work/'fonts')
+            staged.add(zh_pair[1][1])
         scale_key = (path, font_index)
         if scale_key not in em_scales:
             em_scales[scale_key] = ass_em_scale(path, font_index)
@@ -683,6 +705,13 @@ def caption_events(snapshot, style, fonts, cache, used, rate, raster, bottom, ru
         face = (style.get('chinese_font') if chinese else style.get('target_font')) or style
         size = round(face.get('size',style['size'])*height/1080)
         scale,weight = face.get('scale_x',1), face.get('weight_px',0)*height/1080
+        if chinese and zh_pair:
+            primary,fallback=zh_pair
+            missing={c for c in line if not c.isspace() and ord(c) not in primary[2]}
+            require(all(ord(c) in fallback[2] for c in missing),'日中字幕存在未覆盖字形')
+            used.add(fallback[1])
+            length=sum((fallback if c in missing else primary)[0].getlength(c) for c in line)
+            return (line,primary[3],size,scale,weight),primary[1],length,0
         if body_faces:
             alias,ref = body_faces[face['font']+'|'+face['style']]
             if not chinese and target_cmap is not None and fallback_info is not None:
@@ -773,6 +802,21 @@ def caption_events(snapshot, style, fonts, cache, used, rate, raster, bottom, ru
         geometry_dir.mkdir(exist_ok=True)
         stage_fonts(used-staged_geometry_fonts,geometry_dir/'audit-fonts')
         staged_geometry_fonts.update(used)
+        if style.get('zh_missing_glyphs') or any(style.get(k,{}).get('tracking') for k in ('target_font','chinese_font')):
+            keys=list(dict.fromkeys((*line,i>=count) for _,lines,count in rows
+                                    for i,line in enumerate(lines) if (*line,i>=count) not in ink))
+            events=[]
+            for text,face,size,scale,weight,is_zh in keys:
+                styled_event=line_events(text,face,size,width//2,height//2,0,1,Fraction(1),scale,weight,is_zh)
+                front=next(x for x in styled_event.splitlines() if x.startswith('Dialogue: 3,'))
+                events.extend((re.sub(r'\\bord[0-9.]+',r'\\bord0',front),styled_event))
+            sheet=header(width,height,style['font'],style['size'],0)
+            for j,mask in enumerate(matte_boxes(runtime,geometry_dir,raster,sheet,events)):
+                box=ink_box(mask)
+                require(box,'正文样张无可见字形')
+                dest,k=(ink,keys[j//2]) if j%2 else (glyphs,keys[j//2][:4])
+                dest[k]=[v-(width//2 if i%2==0 else height//2) for i,v in enumerate(box)]
+            return
         keys = list(dict.fromkeys(line[:4] for _, lines, _ in rows for line in lines if line[:4] not in glyphs))
         samples = [event(0,1,Fraction(1),'Caption',
                    r'{\an2\pos(%d,%d)\bord0\shad0\fn%s\fs%d\fscx%g}' %
@@ -784,7 +828,7 @@ def caption_events(snapshot, style, fonts, cache, used, rate, raster, bottom, ru
             bounds = ink_box(mask)
             require(bounds, 'Body glyph readback is empty')
             glyphs[key] = [v-(width//2 if i%2==0 else height//2) for i,v in enumerate(bounds)]
-        if layout.get('minimum_target_chinese_gap_px'):
+        if layout.get('minimum_target_chinese_gap_px') or layout.get('gap_basis')=='fill':
             styled = list(dict.fromkeys((*line, i >= count) for _, lines, count in rows
                                        for i, line in enumerate(lines) if (*line, i >= count) not in ink))
             samples = [line_events(text, face, size, width//2, height//2, 0, 1, Fraction(1), scale, weight, chinese)

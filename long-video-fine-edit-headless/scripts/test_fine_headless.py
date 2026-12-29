@@ -818,7 +818,11 @@ with patch('fine_batch.subprocess.run', side_effect=dispatch):
         assets = Path(__file__).resolve().parents[1]/'assets'/'static-titles'
         index = load(assets/'static-overlays-index.json')
         geometry = load(ASSETS.parent/'layout-constraints.json')['left']
-        self.assertEqual(len(index['languages']), 11)
+        base = set('de fr he id it mg mn my ta tr uk'.split())
+        status = assets.parent/'title-status.json'
+        extra = load(status) if status.is_file() else {}
+        verified = {code for code, row in extra.items() if row.get('status')=='verified'}
+        self.assertEqual(set(index['languages']), base | verified)
         for locale, language in index['languages'].items():
             for category in ('lecture','qa','course'):
                 kinds = ('target_course','speaker') if category == 'course' else ('target_course','speaker','chinese_course')
@@ -993,12 +997,12 @@ with patch('fine_batch.subprocess.run', side_effect=dispatch):
         from fine_overlay import caption_style
         import fine_resolve_subtitle_regions as sr
         raster = (1920, 1080)
-        drops = dict(de=29, fr=28, he=31, id=30, it=29, mg=28, mn=32, my=49, ta=25, tr=28, uk=30)
+        drops = dict(de=26, fr=26, he=25, id=25, it=26, mg=25, mn=26, my=26, ta=25, tr=26, uk=26)
         for locale, drop in drops.items():
             with self.subTest(locale=locale):
                 settings, _ = caption_style(locale, raster, {}, rc19=True)
                 target, zh = sr.region_styles({'caption_style': {'settings': settings}})
-                center = {'ta': 202, 'my': 196}.get(locale, 178)
+                center = {'ta':164,'he':140,'id':140,'mg':140}.get(locale,142)
                 self.assertEqual(target['position'], (.5, center/1080))
                 self.assertEqual(zh['position'], (.5, (88 if locale == 'ta' else 64)/1080))
                 single = {'lines': [['B'], ['中文']]}
@@ -1030,7 +1034,7 @@ with patch('fine_batch.subprocess.run', side_effect=dispatch):
         cues = [{'cue_id': i, 'start': 50*i, 'end': 50*i+40, 'lines': [lines, ['中文']]}
                 for i, lines in enumerate([['ပထမ'], ['ပထမ', 'ဒုတိယ']])]
         raster = [1920,1080]
-        self.assertEqual(styles[0]['single_line_position'], (.5, 147/1080))
+        self.assertEqual(styles[0]['single_line_position'], (.5, 116/1080))
         self.assertNotIn('single_line_position', styles[1])
         with TemporaryDirectory() as tmp:
             blank, native = Path(tmp)/'blank.drt', Path(tmp)/'native.drt'
@@ -1045,7 +1049,7 @@ with patch('fine_batch.subprocess.run', side_effect=dispatch):
                 base = ET.fromstring(z.read(member))
             track = base.find(sr.ARCHIVE_TRACK)
             one, two = track.findall(sr.ARCHIVE_ITEMS)
-            wanted = sr.track_effects({**styles[0], 'position': (.5, 147/1080)}, raster)
+            wanted = sr.track_effects({**styles[0], 'position': (.5, 116/1080)}, raster)
             self.assertEqual(one.findtext('EffectFiltersBA'), sr.effect_array(wanted).hex())
             self.assertFalse(two.findtext('EffectFiltersBA'))
             self.assertFalse(any(c.findtext('EffectFiltersBA') for c in
@@ -1064,7 +1068,7 @@ with patch('fine_batch.subprocess.run', side_effect=dispatch):
         snapshot = {'start': 0, 'main_frames': 100, 'target_line_counts': {'1': 2},
                     'tracks': {'subtitle': [{'cue_id': 1, 'start': 12, 'end': 58,
                                             'name': 'ပထမစာကြောင်း\nဒုတိယစာကြောင်း\n中文'}]}}
-        boxes = [[820, 900, 1100, 946], [812, 956, 1108, 1000], [920, 1008, 1000, 1040]]
+        boxes = [[820, 901, 1100, 947], [812, 959, 1108, 1003], [920, 1008, 1000, 1040]]
         plan = {'dimensions': [1920, 1080], 'caption_style': {'settings': style,
                 'glyph_readback': [{'cue_id': 1, 'glyph_boxes': boxes}]}}
         target, chinese = region_styles(plan)
@@ -1072,14 +1076,14 @@ with patch('fine_batch.subprocess.run', side_effect=dispatch):
         cue, = display_cues(snapshot, plan)
         self.assertEqual([cue['start'], cue['end']], [12, 58])
         self.assertNotIn('positions', cue)
-        self.assertEqual(target['position'], (.5, 196/1080))
+        self.assertEqual(target['position'], (.5, 142/1080))
         self.assertEqual(chinese['position'], (.5, 64/1080))
         old_style = {**style, 'layout': {k: v for k, v in style['layout'].items() if k != 'native_target_raise_px'}}
         old_plan = {'caption_style': {'settings': old_style}}
         self.assertEqual(region_styles(old_plan, native_layout=style['layout']), [target, chinese])
         tamil, _ = caption_style('ta', (1920, 1080), {}, rc19=True)
         self.assertEqual([row['position'] for row in region_styles({'caption_style': {'settings': tamil}})],
-                         [(.5, 202/1080), (.5, 88/1080)])
+                         [(.5, 164/1080), (.5, 88/1080)])
         boxes[1][1] += 1
         with self.assertRaisesRegex(ValueError, '参考字形间距不符'):
             display_cues(snapshot, plan)

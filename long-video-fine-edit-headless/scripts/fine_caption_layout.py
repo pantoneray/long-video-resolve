@@ -80,6 +80,8 @@ def myanmar_words(text):
 
 
 def word_spans(text, locale):
+    if locale in ('ja','yue'):
+        return [m.span() for m in re.finditer(r'[一-鿿ぁ-んァ-ヺ々]|[A-Za-z0-9]+',text)]
     if locale == 'my' and MYANMAR.search(text):
         return list(myanmar_words(text))
     return [match.span() for match in WORD_GROUP.finditer(text) if any(char.isalnum() for char in match[0])]
@@ -90,7 +92,10 @@ def word_count(text, locale):
 
 
 def split_options(text, locale, minimum_words):
-    if locale == 'my' and MYANMAR.search(text):
+    if locale in ('ja','yue'):
+        spans=word_spans(text,locale)
+        boundaries=((i,i) for i,_ in spans[minimum_words:] if text[i] not in 'ぁぃぅぇぉっゃゅょァィゥェォッャュョ' and text[i-1] not in '「（『【')
+    elif locale == 'my' and MYANMAR.search(text):
         spans = word_spans(text, locale)
         boundaries = ((start, start) for start, _ in spans[minimum_words:])
     else:
@@ -106,7 +111,7 @@ def split_options(text, locale, minimum_words):
 
 def target_line_options(lines, locale, minimum_words, measure, fits, *, two_line_fits=None):
     """Yield fitting layouts, with a single line and balanced breaks first."""
-    text = ' '.join(lines)
+    text = ('' if locale in ('ja','yue') else ' ').join(lines)
     if fits(text):
         yield [text]
 
@@ -150,4 +155,4 @@ def caption_text_matches(source, source_count, display, display_count, locale):
         return False
     original = normalize(' '.join(source[:source_count]))
     shown = [normalize(line) for line in display[:display_count]]
-    return original == ' '.join(shown) or (locale == 'my' and original == ''.join(shown))
+    return original == ' '.join(shown) or (locale in ('my','ja','yue') and original == ''.join(shown) or locale in ('ja','yue') and normalize(''.join(source[:source_count])) == ''.join(shown))

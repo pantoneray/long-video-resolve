@@ -97,6 +97,9 @@ def main():
         backup=root.parent/'long-video-backups'/(time.strftime('%Y%m%d-%H%M%S')+'-'+uuid4().hex[:6])
         report=staged/F/'assets/title-status.json'
         status=json.loads(report.read_bytes()) if report.exists() else {}
+        check = subprocess.run([sys.executable,'-B',str(staged/F/'scripts/environment_check.py')],
+                               capture_output=True,encoding='utf8',check=True)
+        subtitle_status=json.loads(check.stdout)['subtitle_languages']
         old=[]; new=[]
         try:
             for k in (F,R):
@@ -115,7 +118,7 @@ def main():
             for k in old:
                 (backup/k).rename(root/k)
             raise
-        print(json.dumps(dict(title_languages=status,installed=[str(root/k) for k in new],backup=str(backup) if old else None,
+        print(json.dumps(dict(subtitle_languages=subtitle_status,title_languages=status,installed=[str(root/k) for k in new],backup=str(backup) if old else None,
                          next='执行粗剪环境检查、精剪 smoke 和 tools/verify.py'),ensure_ascii=False))
 
 if __name__=='__main__':

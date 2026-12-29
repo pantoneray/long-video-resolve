@@ -59,6 +59,25 @@ def title_languages():
     return result
 
 
+def subtitle_languages():
+    import hashlib
+    assets = _PACKAGE_ROOT/'assets'
+    profiles = json.loads((assets/'rc19-subtitle-styles.json').read_bytes())
+    result = {}
+    for code, profile in profiles.get('additional_profiles', {}).items():
+        missing = {}
+        for role in ('target_font', 'chinese_font'):
+            binding = profile['style'][role].get('binding')
+            if not binding:
+                continue
+            digest = binding['sha256']
+            paths = list((assets/'body-fonts').glob(digest+'.*'))
+            if len(paths)!=1 or hashlib.sha256(paths[0].read_bytes()).hexdigest()!=digest:
+                missing[role] = binding['postscript']+' '+digest[:12]
+        result[code] = dict(status='missing-fonts', missing=missing) if missing else dict(status='fonts-ready')
+    return result
+
+
 def check():
     modules={name:importlib.util.find_spec(name) is not None for name in ('numpy','PIL','fontTools','scenedetect','cv2','faster_whisper','onnxruntime','zstandard')}
     binaries={}
@@ -100,7 +119,7 @@ def check():
     recommended_env = {dylib_env_var: os.pathsep.join(dylib_fallback_dirs)} if (dylib_env_var and dylib_fallback_dirs) else {}
     core_ready = (all(modules.values()) and all(binaries.values()) and bool(encoders)
                   and all(encoders.values()) and all(filters.values()) and titles['ready'])
-    return {'title_languages':title_languages(),'flying_titles':titles,'font_payload':font_payload,'python':sys.version.split()[0],
+    return {'subtitle_languages':subtitle_languages(),'title_languages':title_languages(),'flying_titles':titles,'font_payload':font_payload,'python':sys.version.split()[0],
             'modules':modules,'binaries':binaries,'encoders':encoders,'filters':filters,
             'dylib_fallback_dirs':dylib_fallback_dirs,'dylib_env_var':dylib_env_var,
             'healed_by_dylib_fallback':healed,'recommended_env':recommended_env,

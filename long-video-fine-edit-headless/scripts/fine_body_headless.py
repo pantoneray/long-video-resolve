@@ -75,6 +75,8 @@ def select_face(path, expected):
 
 def prepare_body_fonts(style, supplied, directory, runtime, text):
     required = [style[role] for role in ('target_font','chinese_font')]
+    if 'zh_missing_glyphs' in style:
+        required.append(style['zh_missing_glyphs'])
     return prepare_render_faces(required, supplied, directory, runtime, text, 'Body')
 
 
@@ -111,10 +113,20 @@ def prepare_render_faces(required, supplied, directory, runtime, text, scope, *,
         key = face['font']+'|'+face['style']
         if key in refs:
             continue
-        expected = faces.get((face['font'],face['style']))
+        binding = face.get('binding') if scope == 'Body' else None
+        if binding:
+            digest = binding['sha256']
+            require(len(digest)==64 and set(digest)<=set('0123456789abcdef')
+                    and (face['font'],face['style'])==(binding['family'],binding['style']), '正文配字不匹配')
+            matches=list((PACKAGE/'assets/body-fonts').glob(digest+'.*'))
+            require(len(matches)==1, '正文缺少配套字体 '+key+' '+digest[:12])
+            files[digest]=dict(path=str(matches[0]), sha256=digest)
+            expected=dict(binding,file_id=digest)
+        else:
+            expected = faces.get((face['font'],face['style']))
         require(expected, f'{scope}: font face missing from RC19 manifest: {key}')
         native = files[expected['file_id']]
-        provided = supplied.get(key)
+        provided = None if binding else supplied.get(key)
         source = Path(provided['path']).resolve() if provided else None
         os_path = str(source).removeprefix('\\\\?\\') if source else None
         compatible = source and _is_system_font_path(os_path)
@@ -128,7 +140,7 @@ def prepare_render_faces(required, supplied, directory, runtime, text, scope, *,
         source = bound_file(provided)
         index, axes = select_face(source, expected)
         # Alias is stable and unique even when an installed font shares the native family.
-        if 'face_index' in expected and title_locale:
+        if 'face_index' in expected and (title_locale or binding):
             require(index==expected['face_index'], '飞标字形索引不符')
         alias = f"RC19{scope}{provided['sha256'][:12]}F{index}{face['style'].replace(' ','')}"
         characters = ''.join(sorted(set(text)))
@@ -220,6 +232,8 @@ def body_positions(layout, boxes, raster, *, visible=None):
             position[1] -= raise_target
         proof = {'styled_boxes': [edges(i, visible) for i in range(len(boxes))],
                  'styled_target_chinese_gap_px': gap + raise_target}
+    if visible and not minimum:
+        proof['styled_boxes'] = [edges(i,visible) for i in range(len(boxes))]
     actual = [edges(i) for i in range(len(boxes))]
     max_box_width = (layout['max_width_px'] if layout.get('native_width_mode') == 'font-advance'
                      else max(layout['max_width_px'], layout.get('two_line_max_width_px', 1700)))

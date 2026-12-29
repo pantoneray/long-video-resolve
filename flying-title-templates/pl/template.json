@@ -1,0 +1,95 @@
+{
+  "schema": "title-v1",
+  "locale": "pl",
+  "language": "波兰语",
+  "direction": "ltr",
+  "topic": {
+    "font": "Impact",
+    "style": "Regular",
+    "px": 42,
+    "spacing": 0.42,
+    "space": 0
+  },
+  "metadata": {
+    "font": "Tw Cen MT",
+    "style": "Regular",
+    "px": 28,
+    "spacing": 0,
+    "space": 0
+  },
+  "speaker": {
+    "font": "Lato",
+    "style": "Regular",
+    "px": 34,
+    "spacing": -0.9,
+    "space": 0,
+    "text": "Wykład Khenpo Sodargye"
+  },
+  "gap": 6,
+  "badge": [
+    {
+      "font": "Franklin Gothic Demi",
+      "style": "Regular",
+      "px": 40,
+      "spacing": -0.8,
+      "space": 0,
+      "text": "AI: tłumaczenie"
+    },
+    {
+      "font": "Lato",
+      "style": "Regular",
+      "px": 23.6,
+      "spacing": -0.47,
+      "space": 0,
+      "text": "i synchronizacja ruchu warg"
+    },
+    {
+      "font": "Lato",
+      "style": "Regular",
+      "px": 23.6,
+      "spacing": -0.02,
+      "space": 0,
+      "text": "Autentyczne treści i sceny"
+    }
+  ],
+  "examples": {
+    "short": {
+      "title": "Spokój",
+      "venue": "Harvard",
+      "qa": "Sesja Q&A",
+      "date": "06.11.2017"
+    },
+    "medium": {
+      "title": "Jak odnaleźć spokój",
+      "venue": "Uniwersytet Harvarda",
+      "qa": "Sesja Q&A",
+      "date": "06.11.2017"
+    },
+    "long": {
+      "title": "Jak zachować spokój w życiu",
+      "venue": "Uniwersytet Warszawski",
+      "qa": "Sesja Q&A",
+      "date": "06.11.2017"
+    }
+  },
+  "font_dependencies": [
+    {
+      "family": "Franklin Gothic Demi",
+      "style": "Regular",
+      "postscript": "FranklinGothic-Demi",
+      "face_index": 0,
+      "variation_values": {},
+      "sha256": "cfd1bb2c9b0e8b624952288acf9bdadaa64e52bc846e4720e2f0653359e5b8c5",
+      "version": "2.000000"
+    },
+    {
+      "family": "Lato",
+      "style": "Regular",
+      "postscript": "Lato-Regular",
+      "face_index": 0,
+      "variation_values": {},
+      "sha256": "6f6940be0835c3ddec9199e5fc42be4cbc61ebcfd58c623fdf719366253f1780",
+      "version": "2.014999"
+    }
+  ]
+}

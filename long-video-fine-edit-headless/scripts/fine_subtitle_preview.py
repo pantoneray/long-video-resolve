@@ -68,6 +68,8 @@ def subtitle_preview_checks(plan, cues, styles, *, project_limit=None):
     line_lengths = {cue['cue_id']: max(map(native_line_length, [*cue['lines'][0], *cue['lines'][1]])) for cue in cues}
     gaps = {str(row['cue_id']): row['styled_target_chinese_gap_px']
             for row in plan['caption_style'].get('glyph_readback', []) if 'styled_target_chinese_gap_px' in row}
+    if style_settings.get('layout',{}).get('gap_basis')=='fill':
+        gaps={str(row['cue_id']):row['gaps_px'][-1] for row in plan['caption_style'].get('glyph_readback',[]) if row.get('gaps_px')}
     samples = {
         'first': cues[0]['cue_id'],
         'last': cues[-1]['cue_id'],
@@ -99,7 +101,7 @@ def subtitle_preview_checks(plan, cues, styles, *, project_limit=None):
              for label, style in zip(LABELS, styles, strict=True) if style['reference_fill_weight_px']]
     layout = style_settings.get('layout', {})
     scale = plan['dimensions'][1] / 1080
-    minimum_gap = layout.get('minimum_target_chinese_gap_px')
+    minimum_gap = layout.get('chinese_gap_px') if layout.get('gap_basis')=='fill' else layout.get('minimum_target_chinese_gap_px')
     return {
         'status': 'pending-editor-preview',
         'sample_frames': {key: frames[str(cue_id)] for key, cue_id in samples.items()

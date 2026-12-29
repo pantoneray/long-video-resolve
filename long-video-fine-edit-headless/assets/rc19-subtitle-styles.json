@@ -2,7 +2,7 @@
   "upstream": "64888aee5d363386be437bf708663db2b0681230",
   "profiles": {
     "de": {
-      "status": "resolve-verified",
+      "status": "resolve-fonts-verified-gap-pending",
       "raster": [
         1920,
         1080
@@ -12,7 +12,7 @@
         "style": "Regular",
         "size": 48,
         "bottom": 27,
-        "line_spacing": 0,
+        "line_spacing": -6,
         "outline": 2,
         "outline_rgb": [
           0,
@@ -45,9 +45,9 @@
           "bottom_px": 1040,
           "min_top_px": 700,
           "max_width_px": 1500,
-          "foreign_gap_px": 10,
-          "chinese_gap_px": 8,
-          "native_single_line_drop_px": 29,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
+          "native_single_line_drop_px": 26,
           "centers": [
             [
               0.5,
@@ -61,12 +61,16 @@
               0.5,
               0.05555555555555555
             ]
-          ]
+          ],
+          "enforce_gaps": true,
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview",
+          "native_target_raise_px": -36
         }
       }
     },
     "fr": {
-      "status": "resolve-verified",
+      "status": "resolve-fonts-verified-gap-pending",
       "raster": [
         1920,
         1080
@@ -76,7 +80,7 @@
         "style": "Regular",
         "size": 48,
         "bottom": 22,
-        "line_spacing": 0,
+        "line_spacing": -4,
         "outline": 1,
         "outline_rgb": [
           0,
@@ -110,9 +114,9 @@
           "bottom_px": 1040,
           "min_top_px": 700,
           "max_width_px": 1520,
-          "foreign_gap_px": 10,
-          "chinese_gap_px": 8,
-          "native_single_line_drop_px": 28,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
+          "native_single_line_drop_px": 26,
           "centers": [
             [
               0.5,
@@ -127,12 +131,16 @@
               0.05555555555555555
             ]
           ],
-          "native_width_mode": "font-advance"
+          "native_width_mode": "font-advance",
+          "enforce_gaps": true,
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview",
+          "native_target_raise_px": -36
         }
       }
     },
     "he": {
-      "status": "resolve-verified",
+      "status": "resolve-fonts-verified-gap-pending",
       "raster": [
         1920,
         1080
@@ -142,7 +150,7 @@
         "style": "Regular",
         "size": 45,
         "bottom": 30,
-        "line_spacing": -5,
+        "line_spacing": -17,
         "outline": 1,
         "outline_rgb": [
           255,
@@ -175,9 +183,9 @@
           "bottom_px": 1040,
           "min_top_px": 700,
           "max_width_px": 1500,
-          "foreign_gap_px": 10,
-          "chinese_gap_px": 8,
-          "native_single_line_drop_px": 31,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
+          "native_single_line_drop_px": 25,
           "centers": [
             [
               0.5002604166666667,
@@ -191,12 +199,16 @@
               0.5,
               0.05555555555555555
             ]
-          ]
+          ],
+          "enforce_gaps": true,
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview",
+          "native_target_raise_px": -38
         }
       }
     },
     "id": {
-      "status": "resolve-verified",
+      "status": "resolve-fonts-verified-gap-pending",
       "raster": [
         1920,
         1080
@@ -206,7 +218,7 @@
         "style": "Regular",
         "size": 45,
         "bottom": 30,
-        "line_spacing": -5,
+        "line_spacing": -15,
         "outline": 1,
         "outline_rgb": [
           255,
@@ -239,9 +251,9 @@
           "bottom_px": 1040,
           "min_top_px": 700,
           "max_width_px": 1500,
-          "foreign_gap_px": 10,
-          "chinese_gap_px": 8,
-          "native_single_line_drop_px": 30,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
+          "native_single_line_drop_px": 25,
           "centers": [
             [
               0.49947916666666664,
@@ -255,12 +267,16 @@
               0.5,
               0.05555555555555555
             ]
-          ]
+          ],
+          "enforce_gaps": true,
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview",
+          "native_target_raise_px": -38
         }
       }
     },
     "it": {
-      "status": "resolve-verified",
+      "status": "resolve-fonts-verified-gap-pending",
       "raster": [
         1920,
         1080
@@ -270,7 +286,7 @@
         "style": "Regular",
         "size": 48,
         "bottom": 27,
-        "line_spacing": 0,
+        "line_spacing": -6,
         "outline": 2,
         "outline_rgb": [
           0,
@@ -304,9 +320,9 @@
           "min_top_px": 700,
           "max_width_px": 1500,
           "target_max_width_px": 1330,
-          "foreign_gap_px": 10,
-          "chinese_gap_px": 8,
-          "native_single_line_drop_px": 29,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
+          "native_single_line_drop_px": 26,
           "centers": [
             [
               0.49947916666666664,
@@ -320,12 +336,16 @@
               0.5,
               0.05555555555555555
             ]
-          ]
+          ],
+          "enforce_gaps": true,
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview",
+          "native_target_raise_px": -36
         }
       }
     },
     "mg": {
-      "status": "resolve-verified",
+      "status": "resolve-fonts-verified-gap-pending",
       "raster": [
         1920,
         1080
@@ -335,7 +355,7 @@
         "style": "SemiBold",
         "size": 45,
         "bottom": 30,
-        "line_spacing": -5,
+        "line_spacing": -11,
         "outline": 1,
         "outline_rgb": [
           255,
@@ -368,9 +388,9 @@
           "bottom_px": 1040,
           "min_top_px": 700,
           "max_width_px": 1500,
-          "foreign_gap_px": 10,
-          "chinese_gap_px": 8,
-          "native_single_line_drop_px": 28,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
+          "native_single_line_drop_px": 25,
           "centers": [
             [
               0.49973958333333335,
@@ -384,12 +404,16 @@
               0.5,
               0.05555555555555555
             ]
-          ]
+          ],
+          "enforce_gaps": true,
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview",
+          "native_target_raise_px": -38
         }
       }
     },
     "mn": {
-      "status": "resolve-verified",
+      "status": "resolve-fonts-verified-gap-pending",
       "raster": [
         1920,
         1080
@@ -399,7 +423,7 @@
         "style": "Regular",
         "size": 48,
         "bottom": 0,
-        "line_spacing": 0,
+        "line_spacing": -12,
         "outline": 0,
         "outline_rgb": [
           0,
@@ -432,9 +456,9 @@
           "bottom_px": 1040,
           "min_top_px": 700,
           "max_width_px": 1500,
-          "foreign_gap_px": 10,
-          "chinese_gap_px": 8,
-          "native_single_line_drop_px": 32,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
+          "native_single_line_drop_px": 26,
           "centers": [
             [
               0.50078125,
@@ -448,12 +472,16 @@
               0.5,
               0.05555555555555555
             ]
-          ]
+          ],
+          "enforce_gaps": true,
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview",
+          "native_target_raise_px": -36
         }
       }
     },
     "my": {
-      "status": "resolve-verified",
+      "status": "resolve-fonts-verified-gap-pending",
       "raster": [
         1920,
         1080
@@ -463,7 +491,7 @@
         "style": "Regular",
         "size": 47,
         "bottom": 30,
-        "line_spacing": -5,
+        "line_spacing": -51,
         "outline": 1,
         "outline_rgb": [
           255,
@@ -496,11 +524,11 @@
           "bottom_px": 1040,
           "min_top_px": 700,
           "max_width_px": 1500,
-          "foreign_gap_px": 10,
-          "chinese_gap_px": 8,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
           "enforce_gaps": true,
-          "native_target_raise_px": 18,
-          "native_single_line_drop_px": 49,
+          "native_target_raise_px": -36,
+          "native_single_line_drop_px": 26,
           "centers": [
             [
               0.5,
@@ -514,12 +542,14 @@
               0.5,
               0.05555555555555555
             ]
-          ]
+          ],
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview"
         }
       }
     },
     "ta": {
-      "status": "resolve-verified",
+      "status": "resolve-fonts-verified-gap-pending",
       "raster": [
         1920,
         1080
@@ -562,8 +592,8 @@
           "bottom_px": 1016,
           "min_top_px": 700,
           "max_width_px": 1500,
-          "foreign_gap_px": 10,
-          "chinese_gap_px": 8,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
           "native_single_line_drop_px": 25,
           "centers": [
             [
@@ -578,12 +608,16 @@
               0.5,
               0.07777777777777778
             ]
-          ]
+          ],
+          "enforce_gaps": true,
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview",
+          "native_target_raise_px": -38
         }
       }
     },
     "tr": {
-      "status": "resolve-verified",
+      "status": "resolve-fonts-verified-gap-pending",
       "raster": [
         1920,
         1080
@@ -593,7 +627,7 @@
         "style": "Regular",
         "size": 48,
         "bottom": 22,
-        "line_spacing": 0,
+        "line_spacing": -4,
         "outline": 2,
         "outline_rgb": [
           0,
@@ -626,9 +660,9 @@
           "bottom_px": 1040,
           "min_top_px": 700,
           "max_width_px": 1500,
-          "foreign_gap_px": 10,
-          "chinese_gap_px": 8,
-          "native_single_line_drop_px": 28,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
+          "native_single_line_drop_px": 26,
           "centers": [
             [
               0.49947916666666664,
@@ -642,12 +676,16 @@
               0.5,
               0.05555555555555555
             ]
-          ]
+          ],
+          "enforce_gaps": true,
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview",
+          "native_target_raise_px": -36
         }
       }
     },
     "uk": {
-      "status": "resolve-verified",
+      "status": "resolve-fonts-verified-gap-pending",
       "raster": [
         1920,
         1080
@@ -657,7 +695,7 @@
         "style": "Regular",
         "size": 48,
         "bottom": 25,
-        "line_spacing": -5,
+        "line_spacing": -13,
         "outline": 2,
         "outline_rgb": [
           0,
@@ -690,9 +728,9 @@
           "bottom_px": 1040,
           "min_top_px": 700,
           "max_width_px": 1500,
-          "foreign_gap_px": 10,
-          "chinese_gap_px": 8,
-          "native_single_line_drop_px": 30,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
+          "native_single_line_drop_px": 26,
           "centers": [
             [
               0.5005208333333333,
@@ -706,7 +744,468 @@
               0.5,
               0.05555555555555555
             ]
-          ]
+          ],
+          "enforce_gaps": true,
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview",
+          "native_target_raise_px": -36
+        }
+      }
+    }
+  },
+  "additional_profiles": {
+    "sv": {
+      "status": "offline-preview",
+      "source_note": "B 版 597 条 Lato Regular，字号及中文为试排。Light 随包保留。",
+      "raster": [
+        1920,
+        1080
+      ],
+      "style": {
+        "font": "Lato",
+        "style": "Regular",
+        "size": 48,
+        "line_spacing": 0,
+        "bottom": 40,
+        "outline": 1,
+        "outline_rgb": [
+          0,
+          0,
+          0
+        ],
+        "shadow_x": 3,
+        "shadow_y": 3,
+        "shadow_blur": 4,
+        "target_font": {
+          "font": "Lato",
+          "style": "Regular",
+          "size": 48,
+          "scale_x": 1,
+          "binding": {
+            "family": "Lato",
+            "style": "Regular",
+            "postscript": "Lato-Regular",
+            "face_index": 0,
+            "variation_values": {},
+            "sha256": "e82542aed8293f49fc83c4aaea566b1f6b4fc7a9ab5da11e6fb9bc0973b5324b",
+            "version": "1.104004"
+          }
+        },
+        "chinese_font": {
+          "font": "Noto Sans SC",
+          "style": "Regular",
+          "size": 45,
+          "scale_x": 1
+        },
+        "layout": {
+          "bottom_px": 1040,
+          "min_top_px": 700,
+          "max_width_px": 1500,
+          "centers": [
+            [
+              0.5,
+              0.1574074074074074
+            ],
+            [
+              0.5,
+              0.10648148148148148
+            ],
+            [
+              0.5,
+              0.05555555555555555
+            ]
+          ],
+          "native_single_line_drop_px": 29,
+          "enforce_gaps": true,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview",
+          "native_target_raise_px": -33
+        }
+      }
+    },
+    "ar": {
+      "status": "offline-preview",
+      "source_note": "多伦多演讲。原中文 Arial 缺汉字，样张暂用微软雅黑。",
+      "raster": [
+        1920,
+        1080
+      ],
+      "style": {
+        "font": "Noto Naskh Arabic",
+        "style": "Regular",
+        "size": 60,
+        "line_spacing": 0,
+        "bottom": 40,
+        "outline": 1,
+        "outline_rgb": [
+          0,
+          0,
+          0
+        ],
+        "shadow_x": 3,
+        "shadow_y": 3,
+        "shadow_blur": 4,
+        "target_font": {
+          "font": "Noto Naskh Arabic",
+          "style": "Regular",
+          "size": 60,
+          "scale_x": 1,
+          "tracking": -20,
+          "binding": {
+            "family": "Noto Naskh Arabic",
+            "style": "Regular",
+            "postscript": "NotoNaskhArabic-Regular",
+            "face_index": 0,
+            "variation_values": {},
+            "sha256": "ea3dc89317339ef864aef318a2cf461c89b646caf6cf1500361ecb6dd548e800",
+            "version": "2.020996"
+          }
+        },
+        "chinese_font": {
+          "font": "Microsoft YaHei",
+          "style": "Regular",
+          "size": 42,
+          "scale_x": 1,
+          "tracking": -20
+        },
+        "layout": {
+          "bottom_px": 1040,
+          "min_top_px": 700,
+          "max_width_px": 1500,
+          "centers": [
+            [
+              0.5,
+              0.1574074074074074
+            ],
+            [
+              0.5,
+              0.10648148148148148
+            ],
+            [
+              0.5,
+              0.05555555555555555
+            ]
+          ],
+          "native_single_line_drop_px": 36,
+          "enforce_gaps": true,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview",
+          "native_target_raise_px": -21
+        }
+      }
+    },
+    "hi": {
+      "status": "offline-preview",
+      "source_note": "伦敦大学学院问答 C2 / C1",
+      "raster": [
+        1920,
+        1080
+      ],
+      "style": {
+        "font": "Noto Sans Devanagari",
+        "style": "Regular",
+        "size": 52,
+        "line_spacing": 0,
+        "bottom": 40,
+        "outline": 1,
+        "outline_rgb": [
+          0,
+          0,
+          0
+        ],
+        "shadow_x": 3,
+        "shadow_y": 3,
+        "shadow_blur": 4,
+        "target_font": {
+          "font": "Noto Sans Devanagari",
+          "style": "Regular",
+          "size": 52,
+          "scale_x": 1,
+          "binding": {
+            "family": "Noto Sans Devanagari",
+            "style": "Regular",
+            "postscript": "NotoSansDevanagari-Regular_Regular",
+            "face_index": 0,
+            "variation_values": {},
+            "sha256": "85a4a9f334aeaf3b9ff7ebf260b82848d8788c283fec07578a19d3fd567e0866",
+            "version": "2.005997"
+          }
+        },
+        "chinese_font": {
+          "font": "Microsoft YaHei",
+          "style": "Regular",
+          "size": 42,
+          "scale_x": 1,
+          "binding": {
+            "family": "Microsoft YaHei",
+            "style": "Regular",
+            "postscript": "MicrosoftYaHei",
+            "face_index": 0,
+            "variation_values": {},
+            "sha256": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f",
+            "version": "6.309998"
+          }
+        },
+        "layout": {
+          "bottom_px": 1040,
+          "min_top_px": 700,
+          "max_width_px": 1500,
+          "centers": [
+            [
+              0.5,
+              0.1574074074074074
+            ],
+            [
+              0.5,
+              0.10648148148148148
+            ],
+            [
+              0.5,
+              0.05555555555555555
+            ]
+          ],
+          "native_single_line_drop_px": 31,
+          "enforce_gaps": true,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview",
+          "native_target_raise_px": -30
+        }
+      }
+    },
+    "yue": {
+      "status": "offline-preview",
+      "source_note": "香港大学演讲只有繁体轨，简体第二行仅供双语排版对照。",
+      "raster": [
+        1920,
+        1080
+      ],
+      "style": {
+        "font": "Microsoft YaHei",
+        "style": "Regular",
+        "size": 60,
+        "line_spacing": 0,
+        "bottom": 40,
+        "outline": 1,
+        "outline_rgb": [
+          0,
+          0,
+          0
+        ],
+        "shadow_x": 3,
+        "shadow_y": 3,
+        "shadow_blur": 4,
+        "target_font": {
+          "font": "Microsoft YaHei",
+          "style": "Regular",
+          "size": 60,
+          "scale_x": 1,
+          "tracking": -20
+        },
+        "chinese_font": {
+          "font": "Microsoft YaHei",
+          "style": "Regular",
+          "size": 42,
+          "scale_x": 1
+        },
+        "layout": {
+          "bottom_px": 1040,
+          "min_top_px": 700,
+          "max_width_px": 1500,
+          "centers": [
+            [
+              0.5,
+              0.1574074074074074
+            ],
+            [
+              0.5,
+              0.10648148148148148
+            ],
+            [
+              0.5,
+              0.05555555555555555
+            ]
+          ],
+          "native_single_line_drop_px": 36,
+          "enforce_gaps": true,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview",
+          "native_target_raise_px": -21
+        }
+      }
+    },
+    "pl": {
+      "status": "offline-preview",
+      "source_note": "哈佛大学问答过程 44。其他序列 48。",
+      "raster": [
+        1920,
+        1080
+      ],
+      "style": {
+        "font": "Microsoft YaHei",
+        "style": "Light",
+        "size": 44,
+        "line_spacing": 0,
+        "bottom": 40,
+        "outline": 0,
+        "outline_rgb": [
+          0,
+          0,
+          0
+        ],
+        "shadow_x": 3,
+        "shadow_y": 3,
+        "shadow_blur": 12,
+        "target_font": {
+          "font": "Microsoft YaHei",
+          "style": "Light",
+          "size": 44,
+          "scale_x": 1,
+          "binding": {
+            "family": "Microsoft YaHei",
+            "style": "Light",
+            "postscript": "MicrosoftYaHeiLight",
+            "face_index": 0,
+            "variation_values": {},
+            "sha256": "869e097bdd89b35b2f8ec7a5462569b9d259edad10866d428f039f9e0321686d",
+            "version": "6.229996"
+          }
+        },
+        "chinese_font": {
+          "font": "Microsoft YaHei",
+          "style": "Light",
+          "size": 44,
+          "scale_x": 1,
+          "binding": {
+            "family": "Microsoft YaHei",
+            "style": "Light",
+            "postscript": "MicrosoftYaHeiLight",
+            "face_index": 0,
+            "variation_values": {},
+            "sha256": "869e097bdd89b35b2f8ec7a5462569b9d259edad10866d428f039f9e0321686d",
+            "version": "6.229996"
+          }
+        },
+        "layout": {
+          "bottom_px": 1040,
+          "min_top_px": 700,
+          "max_width_px": 1500,
+          "centers": [
+            [
+              0.5,
+              0.1574074074074074
+            ],
+            [
+              0.5,
+              0.10648148148148148
+            ],
+            [
+              0.5,
+              0.05555555555555555
+            ]
+          ],
+          "native_single_line_drop_px": 26,
+          "enforce_gaps": true,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview",
+          "native_target_raise_px": -38
+        }
+      }
+    },
+    "ja": {
+      "status": "offline-preview",
+      "source_note": "日中同用 HiraKakuPro-W3，缺少的简体字以微软雅黑补字。",
+      "raster": [
+        1920,
+        1080
+      ],
+      "style": {
+        "font": "Hiragino Kaku Gothic Pro",
+        "style": "W3",
+        "size": 42,
+        "line_spacing": 0,
+        "bottom": 40,
+        "outline": 0,
+        "outline_rgb": [
+          0,
+          0,
+          0
+        ],
+        "shadow_x": 3,
+        "shadow_y": 3,
+        "shadow_blur": 12,
+        "target_font": {
+          "font": "Hiragino Kaku Gothic Pro",
+          "style": "W3",
+          "size": 42,
+          "scale_x": 1,
+          "tracking": -20,
+          "binding": {
+            "family": "Hiragino Kaku Gothic Pro",
+            "style": "W3",
+            "postscript": "HiraKakuPro-W3",
+            "face_index": 3,
+            "variation_values": {},
+            "sha256": "833776a6fd68e2c71c0c52fd8041195bd3d0a336cdb278170b7ad71c7e1b3475",
+            "version": "8.259995"
+          }
+        },
+        "chinese_font": {
+          "font": "Hiragino Kaku Gothic Pro",
+          "style": "W3",
+          "size": 42,
+          "scale_x": 1,
+          "tracking": -20,
+          "binding": {
+            "family": "Hiragino Kaku Gothic Pro",
+            "style": "W3",
+            "postscript": "HiraKakuPro-W3",
+            "face_index": 3,
+            "variation_values": {},
+            "sha256": "833776a6fd68e2c71c0c52fd8041195bd3d0a336cdb278170b7ad71c7e1b3475",
+            "version": "8.259995"
+          }
+        },
+        "layout": {
+          "bottom_px": 1040,
+          "min_top_px": 700,
+          "max_width_px": 1500,
+          "centers": [
+            [
+              0.5,
+              0.1574074074074074
+            ],
+            [
+              0.5,
+              0.10648148148148148
+            ],
+            [
+              0.5,
+              0.05555555555555555
+            ]
+          ],
+          "native_single_line_drop_px": 25,
+          "enforce_gaps": true,
+          "foreign_gap_px": 12,
+          "chinese_gap_px": 5,
+          "gap_basis": "fill",
+          "native_interval_status": "pending-editor-preview",
+          "native_target_raise_px": -41
+        },
+        "zh_missing_glyphs": {
+          "font": "Microsoft YaHei",
+          "style": "Regular",
+          "size": 42,
+          "scale_x": 1
         }
       }
     }

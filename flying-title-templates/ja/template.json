@@ -1,0 +1,86 @@
+{
+  "schema": "title-v1",
+  "locale": "ja",
+  "language": "日语",
+  "direction": "ltr",
+  "topic": {
+    "font": "Hiragino Kaku Gothic Pro",
+    "style": "W3",
+    "px": 40,
+    "spacing": 0,
+    "space": 0
+  },
+  "metadata": {
+    "font": "Hiragino Kaku Gothic Pro",
+    "style": "W3",
+    "px": 25,
+    "spacing": 0,
+    "space": 0
+  },
+  "speaker": {
+    "font": "Hiragino Kaku Gothic Pro",
+    "style": "W3",
+    "px": 35,
+    "spacing": 2.02,
+    "space": 0,
+    "text": "ケンポ・ソダジの法話"
+  },
+  "gap": 5,
+  "badge": [
+    {
+      "font": "Tw Cen MT",
+      "style": "Regular",
+      "px": 50,
+      "spacing": -1,
+      "space": 0,
+      "text": "AI生成された"
+    },
+    {
+      "font": "Hiragino Kaku Gothic Pro",
+      "style": "W3",
+      "px": 26,
+      "spacing": 1.04,
+      "space": 0,
+      "text": "翻訳とリップシンク"
+    },
+    {
+      "font": "Hiragino Kaku Gothic Pro",
+      "style": "W3",
+      "px": 26,
+      "spacing": -1,
+      "space": 0,
+      "text": "実写コンテンツとシーン"
+    }
+  ],
+  "examples": {
+    "short": {
+      "title": "心の平安",
+      "venue": "東京大学",
+      "date": "2025年11月12日",
+      "qa": "質疑応答"
+    },
+    "medium": {
+      "title": "幸せへの道",
+      "venue": "早稲田大学",
+      "date": "2025年11月12日",
+      "qa": "質疑応答"
+    },
+    "long": {
+      "title": "日常の中で心を落ち着ける方法",
+      "venue": "東京外国語大学",
+      "date": "2025年11月12日",
+      "qa": "質疑応答"
+    }
+  },
+  "font_dependencies": [
+    {
+      "family": "Hiragino Kaku Gothic Pro",
+      "style": "W3",
+      "postscript": "HiraKakuPro-W3",
+      "face_index": 3,
+      "variation_values": {},
+      "sha256": "833776a6fd68e2c71c0c52fd8041195bd3d0a336cdb278170b7ad71c7e1b3475",
+      "version": "8.259995"
+    }
+  ]
+}
