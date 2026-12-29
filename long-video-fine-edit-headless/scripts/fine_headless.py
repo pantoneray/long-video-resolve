@@ -2480,12 +2480,17 @@ def main():
             execute(runtime,handoff,course,args)
         stats=obs.load(run/'observability'/'performance.json',{})
         index=run/'pre-render.json' if runtime.state['status']=='pre-render-ready' else None
-        print(json.dumps({'status':runtime.state['status'],'run':str(run),
+        output = {'status':runtime.state['status'],'run':str(run),
             'pending':runtime.state.get('pending'),'review_index':str(index) if index else None,'report':str(run/'observability'/'performance.html'),
             'program_seconds':stats.get('program_seconds'),
             'program_seconds_to_pre_render':stats.get('program_seconds_to_pre_render'),
             'elapsed_seconds_to_pre_render':stats.get('elapsed_seconds_to_pre_render'),
-            'token_usage':stats.get('token_usage')},ensure_ascii=False))
+            'token_usage':stats.get('token_usage')}
+        if index is not None:
+            from scheduler_prompt import prompt
+            output = prompt(output, handoff['course']['path'], 'fine_edit_pre_render',
+                            workdir=Path(course['root'])/'临时'/course['content'])
+        print(json.dumps(output,ensure_ascii=False))
 
 
 if __name__=='__main__':

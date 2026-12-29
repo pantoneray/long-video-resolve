@@ -806,6 +806,9 @@ def main():
     elif a.stage=='accept-resolve':result=accept_resolve(a.course,a.run,a.evidence or '',a.project,a.timeline)
     elif a.stage=='export':result=export(a.course,a.run,a.approval,a.segment,a.picture_evidence,base=a.base,encoder=a.encoder)
     else:result=local_evidence(a.course,a.run,load(a.run/('01.sdk.json' if a.axis=='01' else '02.sdk.json')),a.start_frame,a.end_frame)
+    if a.stage in ('accept', 'accept-resolve') and result.get('approved') is True:
+        from scheduler_prompt import prompt
+        result = prompt(result, a.course, 'rough_cut_ready', workdir=a.run.parent, run=a.run)
     print(json.dumps(result,ensure_ascii=False))
 
 

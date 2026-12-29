@@ -1204,6 +1204,7 @@ def _compact_course_row(row, result_path=None):
 
 
 def main():
+    from scheduler_prompt import rough_output
     received_at = time.time()
     p=argparse.ArgumentParser(description=__doc__)
     source = p.add_mutually_exclusive_group(required=True)
@@ -1247,7 +1248,7 @@ def main():
                 return 0
             result, = execute_courses([job])
             rpath = _persist_runner_result(result)
-            out_row = result if is_full else _compact_course_row(result, rpath)
+            out_row = rough_output(result if is_full else _compact_course_row(result, rpath))
             print(json.dumps(out_row, ensure_ascii=False, **({} if is_full else {'separators': (',', ':')})))
             return 0 if result['status'] == 'offline-verified' else batch_status([result])[1]
         require(not a.offline, '--offline is only for explicit test configs; built-in mode is live')
@@ -1272,9 +1273,9 @@ def main():
         if is_full:
             for row in result:
                 _persist_runner_result(row)
-            print(json.dumps({'status':status, 'courses':result}, ensure_ascii=False))
+            print(json.dumps({'status':status, 'courses':[rough_output(row) for row in result]}, ensure_ascii=False))
         else:
-            compact_courses = [_compact_course_row(row, _persist_runner_result(row)) for row in result]
+            compact_courses = [rough_output(_compact_course_row(row, _persist_runner_result(row))) for row in result]
             print(json.dumps({'status':status, 'courses':compact_courses}, ensure_ascii=False, separators=(',', ':')))
         return exit_code
     except Exception as exc:

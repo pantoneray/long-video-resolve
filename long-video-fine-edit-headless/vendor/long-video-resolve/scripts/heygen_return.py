@@ -785,6 +785,9 @@ def main():
     require(bool(a.status_json)!=bool(a.api_account),'选择 OAuth 状态回执或 API key 查询')
     run = a.run or course_run_directory(load(a.course))
     result=receive(a.course,run,a.request,a.status_json,a.api_account,a.polls,versioned=a.new_base)
+    if result.get('status') == 'handoff-ready' or (a.new_base and result.get('status') == 'already-handed-off'):
+        from scheduler_prompt import prompt
+        result = prompt(result, a.course, 'heygen_returned', workdir=run.parent)
     print(json.dumps(result,ensure_ascii=False))
 
 
