@@ -1,0 +1,95 @@
+{
+  "schema": "title-v1",
+  "locale": "pl",
+  "language": "波兰语",
+  "direction": "ltr",
+  "topic": {
+    "font": "Impact",
+    "style": "Regular",
+    "px": 35,
+    "spacing": 0,
+    "space": 0
+  },
+  "metadata": {
+    "font": "Tw Cen MT",
+    "style": "Regular",
+    "px": 24,
+    "spacing": 0,
+    "space": 0
+  },
+  "speaker": {
+    "font": "Lato",
+    "style": "Regular",
+    "px": 30,
+    "spacing": -1,
+    "space": 0,
+    "text": "Wykład Khenpo Sodargye"
+  },
+  "gap": 4,
+  "badge": [
+    {
+      "font": "Franklin Gothic Demi",
+      "style": "Regular",
+      "px": 26,
+      "spacing": -0.5,
+      "space": 0,
+      "text": "AI: tłumaczenie"
+    },
+    {
+      "font": "Lato",
+      "style": "Regular",
+      "px": 15,
+      "spacing": -0.15,
+      "space": 0,
+      "text": "i synchronizacja ruchu warg"
+    },
+    {
+      "font": "Lato",
+      "style": "Regular",
+      "px": 15,
+      "spacing": 0.23,
+      "space": 0,
+      "text": "Autentyczne treści i sceny"
+    }
+  ],
+  "examples": {
+    "short": {
+      "title": "Spokój",
+      "venue": "Yale",
+      "date": "12.11.2014",
+      "qa": "Sesja Q&A"
+    },
+    "medium": {
+      "title": "Uwaga i medytacja",
+      "venue": "Uniwersytet Harvarda",
+      "date": "06.11.2017",
+      "qa": "Sesja Q&A"
+    },
+    "long": {
+      "title": "Reinkarnacja i prawo przyczyny i skutku",
+      "venue": "Uniwersytet Hebrajski w Jerozolimie",
+      "date": "18.12.2017",
+      "qa": "Sesja Q&A"
+    }
+  },
+  "font_dependencies": [
+    {
+      "family": "Franklin Gothic Demi",
+      "style": "Regular",
+      "postscript": "FranklinGothic-Demi",
+      "face_index": 0,
+      "variation_values": {},
+      "sha256": "cfd1bb2c9b0e8b624952288acf9bdadaa64e52bc846e4720e2f0653359e5b8c5",
+      "version": "2.000000"
+    },
+    {
+      "family": "Lato",
+      "style": "Regular",
+      "postscript": "Lato-Regular",
+      "face_index": 0,
+      "variation_values": {},
+      "sha256": "6f6940be0835c3ddec9199e5fc42be4cbc61ebcfd58c623fdf719366253f1780",
+      "version": "2.014999"
+    }
+  ]
+}
