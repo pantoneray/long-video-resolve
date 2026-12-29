@@ -14,6 +14,39 @@ def save(p,obj):
     p.write_bytes((json.dumps(obj,ensure_ascii=False,indent=2)+'\n').encode())
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
+def align_arabic_badge(images, render):
+    """Fit visible ink, excluding transparent edges, without tracking Arabic letters."""
+    import numpy as np
+    def span(im):
+        rgba=np.asarray(im)
+        mask=(rgba[:,:,3]>110) & (rgba[:,:,:3].min(axis=2)>130)
+        xs=np.flatnonzero(mask.any(axis=0))
+        require(xs.size>0,'阿语角标缺少可见文字')
+        return int(xs[-1]-xs[0]+1),int(im.width-xs[-1]-1)
+
+    widths=[span(im)[0] for im in images]
+    target=max(widths)
+    require(target<=312,'阿语角标超宽')
+    fitted=[]
+    for index,(im,width) in enumerate(zip(images,widths,strict=True),1):
+        scale=100*target/width
+        for attempt in range(8):
+            row=im if width==target else render(index,scale)
+            actual,pad=span(row)
+            if actual==target:
+                break
+            scale+=(target-actual)*70/width
+        require(actual==target,'阿语角标未能对齐，请核对文案')
+        fitted.append((row,pad))
+    # plates() right-aligns the full raster. Equalize the transparent margin.
+    margin=max(pad for _,pad in fitted)
+    result=[]
+    for row,pad in fitted:
+        canvas=Image.new('RGBA',(row.width+margin-pad,row.height))
+        canvas.alpha_composite(row)
+        result.append(canvas)
+    return result
+
 def line_images(d,work):
     import fine_body_headless as fonts, fine_overlay as overlay
     from fine_portable_titles import Raster,preflight
@@ -28,17 +61,23 @@ def line_images(d,work):
     require(all(x['match_kind']=='exact-sha256' for x in receipts.values()),'字体不匹配')
     raster=Raster(preflight())
     try:
-        result=[]
-        for n,row in enumerate(specs):
+        def render(n,scale=100):
+            row=specs[n]
             face=faces[row['font']+'|'+row['style']][0]
             line=Line(row['text'],face,row['px'],row['spacing'],400,(),row['space'])
+            if scale!=100:
+                from fine_title_headless import ArabicHeading
+                line=ArabicHeading(**vars(line),width_percent=scale)
             ass=overlay.header(1920,1080,'Arial',30,30)+overlay.event(0,1,Fraction(1),'Title',
                      line.tag(60,60)+line.content(overlay.escaped),1)
             file=f'row-{n}.png'
             bounds=raster.render(None,work,[1920,1080],ass,file)
             require(bounds and min(bounds)>0 and bounds[2]<1920 and bounds[3]<1080,'固定文案溢出')
             with Image.open(work/file) as im:
-                result.append(im.crop(im.getbbox()))
+                return im.crop(im.getbbox())
+        result=[render(n) for n in range(len(specs))]
+        if d['locale']=='ar':
+            result[1:]=align_arabic_badge(result[1:],render)
         return result
     finally:
         raster.close()
