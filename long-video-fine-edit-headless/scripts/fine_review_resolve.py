@@ -200,15 +200,59 @@ def planned_audio_links(row, audio_spans):
     return sorted(resolved)
 
 
+def review_tracks(overlays):
+    if not overlays.get(5):
+        return TRACKS, ENABLED
+    return {**TRACKS, 'video': 5}, ENABLED | {('video', 5)}
+
+
+def tibetan_stills(plan, cues, directory, runtime=None):
+    """R2 has one font per caption. Composite just affected rows above V4."""
+    from fine_overlay import TIBETAN, header, render_matte
+    from hashlib import sha256
+    selected = [cue for cue in cues if len(cue['lines']) > 1 and
+                any(TIBETAN.search(line) for line in cue['lines'][1])]
+    if not selected:
+        return []
+    metrics = {str(row['cue_id']):row for row in plan['caption_style']['glyph_readback']}
+    style = plan['caption_style']['settings']
+    w,h = plan['dimensions']
+    base = header(w, h, style['font'], style['size'], style['bottom'])
+    directory.mkdir(parents=True, exist_ok=True)
+    runtime = runtime or Runtime(directory, {})
+    result = []
+    with TemporaryDirectory(dir=directory) as tmp:
+        work = Path(tmp)
+        stage_fonts(verified_font_paths(plan), work/'fonts')
+        for cue in selected:
+            item = metrics.get(str(cue['cue_id']), {})
+            events = item.get('tibetan_ass')
+            require(events and cue['lines'][1] == [item.get('tibetan_line')],
+                    '藏文所在中文行与本版排版不符，请重新运行字幕排版')
+            tag = sha256((base+events).encode()).hexdigest()[:24]
+            path = directory/f'zh-{tag}-still.png'
+            box = render_matte(runtime, work, (w,h), base+events, 'zh.png')
+            require(box and 0 < box[0] < box[2] < w and 0 < box[1] < box[3] < h,
+                    '藏文字幕无可见像素或超出画面')
+            if path.exists():
+                require(obs.sha(path) == obs.sha(work/'zh.png'), '藏文字幕画面与本版不符')
+            else:
+                (work/'zh.png').replace(path)
+            cue['zh_still'] = record(path)
+            result.append((cue['start'],cue['end'],path))
+    return result
+
+
 def verify_timeline(timeline,snapshot,overlays,cues):
     for key,value in snapshot['settings'].items():
         require(Fraction(str(timeline.GetSetting(key)))==Fraction(value), f'达芬奇时间线设置不符 {key}')
     require((timeline.GetStartFrame(),timeline.GetEndFrame())==(snapshot['start'],snapshot['end']),
             '达芬奇时间线范围不符')
-    for kind,count in TRACKS.items():
+    tracks, enabled = review_tracks(overlays)
+    for kind,count in tracks.items():
         require(timeline.GetTrackCount(kind)==count,f'{kind} 轨道数不同')
         for index in range(1,count+1):
-            require(timeline.GetIsTrackEnabled(kind,index)==((kind,index) in ENABLED),
+            require(timeline.GetIsTrackEnabled(kind,index)==((kind,index) in enabled),
                     f'{kind}{index} 轨道启用状态不同')
     for kind,count in (('video',3),('audio',2)):
         for index in range(1,count+1):
@@ -244,7 +288,8 @@ def insert_items(project,pool,timeline,folder,snapshot,overlays):
     from resolve_course import get_media
     require(project.SetCurrentTimeline(timeline) and timeline.SetStartTimecode('00:00:00:00'),
             '不能打开新时间线或设置起始时码')
-    for kind,count in TRACKS.items():
+    tracks, enabled = review_tracks(overlays)
+    for kind,count in tracks.items():
         for index in range(1,count+1):
             if timeline.GetTrackCount(kind)<index:
                 added=timeline.AddTrack(kind,'stereo') if kind=='audio' else timeline.AddTrack(kind)
@@ -306,9 +351,10 @@ def insert_items(project,pool,timeline,folder,snapshot,overlays):
             item=clips[0]
             if item.GetEnd()!=b:
                 require(item.SetRightOffset(item.GetRightOffset()+item.GetEnd()-b,False,False),f'V{index} 不能修齐 {a}')
-    for kind,count in TRACKS.items():
+    tracks, enabled = review_tracks(overlays)
+    for kind,count in tracks.items():
         for index in range(1,count+1):
-            active=(kind,index) in ENABLED
+            active=(kind,index) in enabled
             if timeline.GetIsTrackEnabled(kind,index)!=active:
                 require(timeline.SetTrackEnable(kind,index,active),f'不能设置 {kind}{index} 启用状态')
 
@@ -729,6 +775,9 @@ def open_review(packet_path, output, *, editor_checks=(), a1_readback=None, targ
                         packet, packet_path, snapshot, overlays, cues, planned_video_fades, output,
                     )
                 )
+            tibetan_rows = tibetan_stills(plan, cues, output/packet_sha[:20]/'zh-tibetan')
+            if tibetan_rows:
+                overlays[5] = tibetan_rows
             outro_meta = packet.get('dedication_outro')
             if isinstance(outro_meta, dict) and outro_meta.get('media'):
                 model = append_outro_to_snapshot(model, outro_meta)
@@ -933,6 +982,8 @@ def open_review(packet_path, output, *, editor_checks=(), a1_readback=None, targ
                        'caption_locale': plan['caption_style']['settings'].get('caption_locale'),
                        'region_styles': styles, 'silence_comparison': comparison,
                        'subtitle': (review_prefs_meta['synced_subtitle'] if review_prefs_meta else packet['subtitle']),
+                       **({'zh_tibetan_stills': [c['zh_still'] for c in cues if c.get('zh_still')]}
+                          if tibetan_rows else {}),
                        'font_readback': font_readback,
                        'engineering_readback': readback, 'subtitle_preview': preview, 'a1':a1,
                        'video_fades': video_fades,

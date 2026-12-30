@@ -11,3 +11,6 @@ sherpa-onnx==2.0.4
 huggingface-hub==2.8.0
 zstandard==0.26.0
 av==19.1.0
+pykakasi==2.3.0
+num2words==0.5.14
+espeakng-loader==0.2.4

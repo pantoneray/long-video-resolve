@@ -132,11 +132,11 @@ def language_policy(language, configured=None):
     profiles=confirmed_profiles()
     if language in profiles['languages']:
         entry=profiles['languages'][language]
-        result={k:profiles[k] for k in required-{'rate'}}
+        result={k:entry.get(k,profiles[k]) for k in required-{'rate'}}
         result['rate']=entry['rate']
         result['check_duration_ms']=entry.get('check_duration_ms',profiles['check_duration_ms'])
         if any(configured.get(k,v)!=v for k,v in result.items()):
-            raise ValueError(f"{entry['name']}固定使用已确认有效字符/分钟和{result['check_duration_ms']/1000:g}秒检查标准；旧项目参数冲突须更新，不静默采用")
+            raise ValueError(f"{entry['name']}固定使用已确认语速和{result['check_duration_ms']/1000:g}秒检查标准；旧项目参数冲突须更新，不静默采用")
     else:
         if not language or not required <= configured.keys():
             raise ValueError('该语种缺少明确语速、计数口径、单位或检查时长，不套用其他语言')
@@ -149,8 +149,7 @@ def language_policy(language, configured=None):
         raise ValueError('语速须大于零')
     if type(result['check_duration_ms']) is not int or result['check_duration_ms'] <= 0:
         raise ValueError('检查时长须为正整数毫秒')
-    units = {'unicode_letters_digits': 'effective_characters_per_minute',
-             'whitespace_words': 'words_per_minute'}
+    from speech_units import UNITS as units
     if units.get(result['counter']) != result['rate_unit']:
         raise ValueError('未适配的计数口径或语速单位')
     return result
@@ -418,7 +417,7 @@ def rate_failures(cues,policy,target_line_counts,frame_rate=None,language=None):
             failures.append({'group':cue.id,'language':language,'start_ms':cue.start,'end_ms':cue.end,
                 'timecode':stamp(cue.start),'end_timecode':stamp(cue.end),'frames':frames,
                 'units':units,'actual_rate':float(actual),'minimum_rate':policy['rate'],
-                'code':'below_confirmed_language_rate','reason':'最终目标语正文在实际帧时窗内低于已确认有效字符/分钟；安全重分组或调时仍无解，禁止生成待上传表'})
+                'code':'below_confirmed_language_rate','reason':'最终目标语正文在实际帧时窗内低于该语种的基准语速；安全重分组或调时仍无解，禁止生成待上传表'})
     return failures
 
 

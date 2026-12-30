@@ -402,6 +402,11 @@ def archive_sequence(archive):
     return names[0], ET.fromstring(archive.read(names[0]))
 
 
+def region_cues(cues, index):
+    # Only omit R2 where a verified still carries that Chinese row on V5.
+    return [c for c in cues if index != 1 or not c.get('zh_still')]
+
+
 def write_regions(source, target, cues, styles, raster, *, a1_effects=None, resolve_version=None):
     with ZipFile(source) as archive:
         name, sequence = archive_sequence(archive)
@@ -429,7 +434,7 @@ def write_regions(source, target, cues, styles, raster, *, a1_effects=None, reso
             track.find('UserDefinedName').text = LABELS[index]
             track.find('FieldsBlob').text = track_fields(
                 len(regions) - 1 - index, track_effects(styles[index], raster, outside_control=outside_control))
-            for cue in cues:
+            for cue in region_cues(cues, index):
                 add_caption(track.find('Items'), cue, index, styles[index], raster,
                             outside_control=outside_control)
         serialized = ET.tostring(sequence, encoding='utf-8', xml_declaration=True)
@@ -521,8 +526,9 @@ def verify_regions(archive_path, cues, styles, raster, *, resolve_version=None):
         extra = sorted(actual.keys() - expected.keys())
         require(not extra, f'{LABELS[index]} 存在其他字幕样式覆盖：{extra}')
         clips = track.findall(ARCHIVE_ITEMS)
-        require(len(clips) == len(cues), f'{LABELS[index]} 字幕数量不符')
-        for clip, cue in zip(clips, cues, strict=True):
+        expected_cues = region_cues(cues, index)
+        require(len(clips) == len(expected_cues), f'{LABELS[index]} 字幕数量不符')
+        for clip, cue in zip(clips, expected_cues, strict=True):
             text = re.sub(r'<br\s*/?>|\u2028|\n', '<br>', clip.findtext('Name', ''))
             start = int(clip.findtext('Start') or 0)
             end = start + int(clip.findtext('Duration'))

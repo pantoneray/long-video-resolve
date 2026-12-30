@@ -61,7 +61,9 @@
 
 ## 4. 多语种分组调时、协议 B 与 RC19 双底板组
 
-1. **确认语速、120s 合并上限与重译校验**：严格使用 `assets/language-rates.json`（11 语种统一 **`check_duration_ms = 120000`**，含泰米尔语 **`ta = 450`** 有效字符/分钟）与 `assets/merge-groups.json`，支持跨平台文件锁下的多语种分组并发合并（`delivery_plan.py merge-jobs-*`）。非硬边界 `no-dub-*` 微锚点与 `Purple` 视觉标记不得额外切碎连续字幕块；若个别语种重译，须先执行 `delivery_plan.py verify-retranslation` 核验新 SRT 满足目标语速并重新完成 `merge` 生成同版 `merge.json` 回执后，才允许导入达芬奇 `04` 轴。
+合并字幕新增西班牙语和瑞典语每分钟 800 个字母或数字，阿语每分钟 700 字、粤语每分钟 400 字（这两种计入空格），均不计标点。印地语按每秒 5.8 个音节初估，日语按转为平假名后的每秒 7 字初估，忽略空格与标点。读音估算只用于计时，不改写译稿。人名和多音字请结合试读复核。
+
+1. **确认语速、120s 合并上限与重译校验**：严格使用 `assets/language-rates.json`（17 语种统一 **`check_duration_ms = 120000`**，含泰米尔语 **`ta = 450`** 有效字符/分钟）与 `assets/merge-groups.json`，支持跨平台文件锁下的多语种分组并发合并（`delivery_plan.py merge-jobs-*`）。非硬边界 `no-dub-*` 微锚点与 `Purple` 视觉标记不得额外切碎连续字幕块；若个别语种重译，须先执行 `delivery_plan.py verify-retranslation` 核验新 SRT 满足目标语速并重新完成 `merge` 生成同版 `merge.json` 回执后，才允许导入达芬奇 `04` 轴。
 2. **主动汇报停点与自动续跑纪律**：字幕合并前（粗剪交付后）及导入达芬奇 `04` 轴后，所有入口均输出 `human_review_prompt`（`must_notify_user: true`）提醒 Agent 主动向用户汇报成果与 6 大卡点/04 轴复看；粗剪内部及多语种流水线中的普通可恢复失败标为 `auto_continue: true` / `requires_user_input: false`，Agent 必须自主修复复检并继续，不反复反问用户“是否继续”。
 3. **声学锚点协议 B（`acoustic_anchor_bindings`）**：仅允许 `exact` / `early_onset` / `late_onset_preroll` / `prev_tail_overlap` 四类显式证据绑定，严禁无证漂移。
 4. **零黑三档提速与 RC19 双底板组（`original` / `padded`）**：

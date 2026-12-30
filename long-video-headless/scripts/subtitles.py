@@ -143,7 +143,15 @@ def count_units(lines, counter):
                    for line in lines for ch in line)
     if counter == 'whitespace_words':
         return len(' '.join(lines).split())
-    raise ValueError('未适配计数器；须选unicode_letters_digits或whitespace_words')
+    if counter == 'letters_digits_spaces':
+        return sum(unicodedata.category(c)[0]=='L' or unicodedata.category(c) in ('Nd','Zs')
+                   for line in lines for c in line)
+    if counter in ('hiragana', 'hindi_syllables'):
+        from speech_units import hiragana_reading, hindi_syllables
+        if counter == 'hiragana':
+            return sum(len(hiragana_reading(line)) for line in lines)
+        return sum(hindi_syllables(line) for line in lines)
+    raise ValueError('未适配计数器')
 
 
 def recitation_windows(cues, trims, frame_rate, fixed_points):
@@ -237,8 +245,9 @@ def merge(data, plan):
     rate = None
     if mode == 'rate':
         integer(plan.get('end_limit_ms'), '结束上限', 1)
-        require(plan.get('counter') in {'unicode_letters_digits', 'whitespace_words'}, '缺少计数口径')
-        require(plan.get('rate_unit') == ('effective_characters_per_minute' if plan['counter'] == 'unicode_letters_digits' else 'words_per_minute'), '语速单位与计数口径不符')
+        from speech_units import UNITS
+        require(plan.get('counter') in UNITS, '缺少计数口径')
+        require(plan.get('rate_unit') == UNITS[plan['counter']], '语速单位与计数口径不符')
         require(type(plan.get('rate')) in {int, float, str}, '缺少参考语速')
         rate = Fraction(str(plan['rate']))
         require(rate > 0, '参考语速须大于零')

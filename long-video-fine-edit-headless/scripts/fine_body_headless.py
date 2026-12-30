@@ -73,8 +73,33 @@ def select_face(path, expected):
     raise ValueError(f"Incorrect font face or axes for {expected['postscript']}: {path}")
 
 
-def prepare_body_fonts(style, supplied, directory, runtime, text):
+# Optional, loaded exclusively for visible Tibetan in the Chinese region.
+HIMALAYA_SHA = '5c9b5c16ea7f9de3730d716581cc065e153e8f335efb3213b7f8ebc218ee0f24'
+HIMALAYA = {'font':'Microsoft Himalaya', 'style':'Regular',
+            'binding':{'family':'Microsoft Himalaya','style':'Regular','face_index':0,
+                       'variation_values':{},'postscript':'MicrosoftHimalaya','sha256':HIMALAYA_SHA}}
+
+
+def himalaya_source():
+    candidates = [PACKAGE/'assets/body-fonts'/(HIMALAYA_SHA+'.ttf')]
+    if os.getenv('LVR_HIMALAYA_FONT'):
+        candidates.append(Path(os.environ['LVR_HIMALAYA_FONT']).expanduser())
+    for folder in (Path.home()/'Library/Fonts', Path('/Library/Fonts'),
+                   Path(os.environ.get('SystemRoot', 'C:/Windows'))/'Fonts',
+                   Path.home()/'AppData/Local/Microsoft/Windows/Fonts',
+                   Path.home()/'.local/share/fonts', Path.home()/'.config/long-video/fonts'):
+        candidates.extend(folder/name for name in ('himalaya.ttf','Microsoft Himalaya.ttf'))
+    for path in candidates:
+        if path.is_file() and obs.sha(path)==HIMALAYA_SHA:
+            return path.resolve()
+    raise ValueError('中文字幕含藏文，需要 Microsoft Himalaya Regular 5.00（himalaya.ttf）。'
+                     '请用配套字体包，或将 LVR_HIMALAYA_FONT 指向核定字体文件。不能用 Himalaya-SN。')
+
+
+def prepare_body_fonts(style, supplied, directory, runtime, text, *, tibetan=False):
     required = [style[role] for role in ('target_font','chinese_font')]
+    if tibetan:
+        required.append(HIMALAYA)
     if 'zh_missing_glyphs' in style:
         required.append(style['zh_missing_glyphs'])
     return prepare_render_faces(required, supplied, directory, runtime, text, 'Body')
@@ -118,7 +143,8 @@ def prepare_render_faces(required, supplied, directory, runtime, text, scope, *,
             digest = binding['sha256']
             require(len(digest)==64 and set(digest)<=set('0123456789abcdef')
                     and (face['font'],face['style'])==(binding['family'],binding['style']), '正文配字不匹配')
-            matches=list((PACKAGE/'assets/body-fonts').glob(digest+'.*'))
+            matches=([himalaya_source()] if digest == HIMALAYA_SHA else
+                     list((PACKAGE/'assets/body-fonts').glob(digest+'.*')))
             require(len(matches)==1, '正文缺少配套字体 '+key+' '+digest[:12])
             files[digest]=dict(path=str(matches[0]), sha256=digest)
             expected=dict(binding,file_id=digest)

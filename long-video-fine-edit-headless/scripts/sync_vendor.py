@@ -29,6 +29,7 @@ TEXT_EXTENSIONS = {'.py', '.md', '.json', '.txt', '.srt', '.csv', '.yaml', '.yml
 DEFAULT_TRACKED_RELPATHS = [
     'assets/language-rates.json',
     'scripts/content_contract.py',
+    'scripts/speech_units.py',
     'scripts/frame_rates.py',
     'scripts/category_router.py',
     'scripts/workspace_guard.py',

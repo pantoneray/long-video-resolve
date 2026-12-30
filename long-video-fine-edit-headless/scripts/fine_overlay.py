@@ -509,7 +509,8 @@ def build_overlay(snapshot, handoff, course, process, profile, review, clean, bu
     if style.get("layout"):
         from fine_body_headless import prepare_body_fonts
         body_faces, bindings = prepare_body_fonts(style,fonts,clean.parent/"body-fonts",runtime,
-                    "".join(row["name"] for row in snapshot["tracks"]["subtitle"]))
+                    "".join(row["name"] for row in snapshot["tracks"]["subtitle"]),
+                    tibetan=has_tibetan_chinese(snapshot, style))
         caption_style_receipt = {**caption_style_receipt,"font_bindings":bindings}
     base=header(width,height,style['font'],size,bottom)
     fit_evidence = {}
@@ -585,6 +586,20 @@ def build_overlay(snapshot, handoff, course, process, profile, review, clean, bu
 
 
 
+TIBETAN = re.compile(r'[\u0f00-\u0fff]+')
+
+
+def has_tibetan_chinese(snapshot, style):
+    if (style.get('layout') or {}).get('native_sample_1080', {}).get('regions') == 1:
+        return False
+    counts = snapshot.get('target_line_counts', {})
+    for row in snapshot['tracks']['subtitle']:
+        n = counts.get(str(row['cue_id']))
+        if n and any(TIBETAN.search(line) for line in row['name'].splitlines()[n:]):
+            return True
+    return False
+
+
 def caption_events(snapshot, style, fonts, cache, used, rate, raster, bottom, runtime, work, reflow,
                    body_faces=None, readback=None, *, flyer_regions=None, flyer_clips=()):
     width,height = raster
@@ -620,7 +635,21 @@ def caption_events(snapshot, style, fonts, cache, used, rate, raster, bottom, ru
             font_check({alias+'|Regular':ref},alias,'Regular',size,' ',cache)
             return cache[(alias,'Regular',size)]
         zh_pair = tuple(read_face(style[k]) for k in ('chinese_font','zh_missing_glyphs'))
+    tibetan = (body_faces or {}).get('Microsoft Himalaya|Regular')
+
+    def tibetan_metrics(text, size):
+        alias, ref = tibetan
+        return font_check({alias+'|Regular':ref},alias,'Regular',size,text,cache)
+
     def render_text(text, face, chinese):
+        if chinese and tibetan and TIBETAN.search(text):
+            # A whole stack must be shaped as a run, never one glyph at a time.
+            chunks, end = [], 0
+            for match in TIBETAN.finditer(text):
+                chunks.append(render_text(text[end:match.start()], face, True))
+                chunks.append(r'{\fn%s}%s{\fn%s}' % (tibetan[0], escaped(match[0]), face))
+                end = match.end()
+            return ''.join(chunks) + render_text(text[end:], face, True)
         if chinese and zh_pair:
             primary, fallback=zh_pair
             return ''.join(escaped(c) if ord(c) in primary[2] or c.isspace() else
@@ -715,6 +744,24 @@ def caption_events(snapshot, style, fonts, cache, used, rate, raster, bottom, ru
         face = (style.get('chinese_font') if chinese else style.get('target_font')) or style
         size = round(face.get('size',style['size'])*height/1080)
         scale,weight = face.get('scale_x',1), face.get('weight_px',0)*height/1080
+        if chinese and tibetan and TIBETAN.search(line):
+            # Retain the original Chinese font metrics for the baseline.
+            alias,ref = body_faces[face['font']+'|'+face['style']]
+            length = 0
+            for part in re.split(r'([\u0f00-\u0fff]+)', line):
+                if not part:
+                    continue
+                if TIBETAN.fullmatch(part):
+                    advance, path, _ = tibetan_metrics(part, size)
+                    used.add(path)
+                    if path not in staged:
+                        stage_fonts([path],work/'fonts')
+                        staged.add(path)
+                else:
+                    advance = metrics(part, True)[2]
+                length += advance
+            _, path, ass_face = font_check({alias+'|Regular':ref},alias,'Regular',size,' ',cache)
+            return (line, ass_face, size, scale, weight),path,length,ref.get('index',0)
         if chinese and zh_pair:
             primary,fallback=zh_pair
             missing={c for c in line if not c.isspace() and ord(c) not in primary[2]}
@@ -790,6 +837,8 @@ def caption_events(snapshot, style, fonts, cache, used, rate, raster, bottom, ru
             chosen = [*target, *original[target_count:]]
             target_count = len(target)
         for line_index, line in enumerate(chosen):
+            if (layout or {}).get('native_sample_1080', {}).get('regions') == 1 and line_index>=target_count:
+                continue
             chinese = target_count is not None and line_index>=target_count
             override = two_line_limit if (not chinese and target_count == 2) else None
             fitted, path, fits_here = checked(line, chinese, limit_override=override)
@@ -831,7 +880,7 @@ def caption_events(snapshot, style, fonts, cache, used, rate, raster, bottom, ru
         geometry_dir.mkdir(exist_ok=True)
         stage_fonts(used-staged_geometry_fonts,geometry_dir/'audit-fonts')
         staged_geometry_fonts.update(used)
-        if style.get('zh_missing_glyphs') or any(style.get(k,{}).get('tracking') for k in ('target_font','chinese_font')):
+        if tibetan or style.get('zh_missing_glyphs') or any(style.get(k,{}).get('tracking') for k in ('target_font','chinese_font')):
             keys=list(dict.fromkeys((*line,i>=count) for _,lines,count in rows
                                     for i,line in enumerate(lines) if (*line,i>=count) not in ink))
             events=[]
@@ -915,7 +964,11 @@ def caption_events(snapshot, style, fonts, cache, used, rate, raster, bottom, ru
         for i,(line,ass_face,size,scale,weight) in enumerate(lines):
             x,y = positions[i]
             result.append(line_events(line,ass_face,size,x,y,row['start'],row['end'],rate,scale,weight,i>=display_target_count))
-            synthetic.append(line_events(line,ass_face,size,x,y,0,1,Fraction(1),scale,weight,i>=display_target_count))
+            sample = line_events(line,ass_face,size,x,y,0,1,Fraction(1),scale,weight,i>=display_target_count)
+            synthetic.append(sample)
+            if tibetan and i>=display_target_count and TIBETAN.search(line):
+                require(readback and i == len(lines)-1, '藏文只支持中文单行')
+                readback[-1].update(tibetan_ass=sample, tibetan_line=line)
         cues.append((row, ''.join(synthetic)))
     return ''.join(result), cues
 

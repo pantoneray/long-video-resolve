@@ -47,6 +47,38 @@
     "id": {
       "name": "印尼语",
       "rate": 750
+    },
+    "es": {
+      "name": "西班牙语",
+      "rate": 800
+    },
+    "sv": {
+      "name": "瑞典语",
+      "rate": 800
+    },
+    "hi": {
+      "name": "印地语",
+      "rate": 348,
+      "counter": "hindi_syllables",
+      "rate_unit": "syllables_per_minute"
+    },
+    "ja": {
+      "name": "日语",
+      "rate": 420,
+      "counter": "hiragana",
+      "rate_unit": "hiragana_per_minute"
+    },
+    "ar": {
+      "name": "阿拉伯语",
+      "rate": 700,
+      "counter": "letters_digits_spaces",
+      "rate_unit": "characters_with_spaces_per_minute"
+    },
+    "yue": {
+      "name": "粤语",
+      "rate": 400,
+      "counter": "letters_digits_spaces",
+      "rate_unit": "characters_with_spaces_per_minute"
     }
   }
 }

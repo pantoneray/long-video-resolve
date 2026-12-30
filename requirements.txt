@@ -13,3 +13,6 @@ onnxruntime>=1.19.0
 sherpa-onnx>=1.10.0
 huggingface-hub>=0.25.0
 zstandard>=0.22,<1
+pykakasi==2.3.0
+num2words==0.5.14
+espeakng-loader==0.2.4

@@ -112,12 +112,12 @@
   },
   "patches": {
     "assets/language-rates.json": {
-      "local_sha256": "a38ac49aee942be9c0bd942a47c1aba47125fb3680523415c2a4670e2932f722",
-      "reason": "Calibrate Myanmar (my) rate from 890 to 420 effective chars/min; 2026-12-15: upgrade confirmed check_duration_ms from 90s to 120s"
+      "local_sha256": "8a14b40c4ee32b84173e673da68c187cb0ab33793259028f5535ecb4cbfe7eb1",
+      "reason": "Calibrate Myanmar (my) rate from 890 to 420 effective chars/min; 2026-12-15: upgrade confirmed check_duration_ms from 90s to 120s. Add es, sv, hi, ja, ar and yue speech profiles."
     },
     "requirements.txt": {
-      "local_sha256": "0b0f87da1bd3b00226293e8f5257b2d657071e4ca3e5e86236c5427c89eada24",
-      "reason": "Headless dependencies (opentimelineio, onnxruntime, sherpa-onnx, pillow, etc.)"
+      "local_sha256": "e1b021ff2b781305043c1c6be7fde778ab9a6755d9f9c28309657fcd44f2e325",
+      "reason": "Headless dependencies (opentimelineio, onnxruntime, sherpa-onnx, pillow, etc.). Pin offline Hindi and Japanese reading tools."
     },
     "scripts/anchor_review.py": {
       "local_sha256": "1bbebf1f4fe82b312f8de2cba6447cdbbd7530cd393987ad7c18ecdf23d8209e",
@@ -144,8 +144,8 @@
       "reason": "Headless OTIO + W2 verified_caption_head_overhang + Windows/exFAT safe_link_or_copy + EXDEV safe_replace + traced_cli + Headless OTIO + W2 + exFAT + top-level source_video_sha256 & course-relative path helpers + P0 O(log D) DeletedFrameMap + bisect cue/shot mapping + healthy ffmpeg_env ffprobe + locked content routing contract; Native standard NTSC CFR policy, exact timestamps and Resolve display labels; v10: bound chanting review and frozen 03 plan, exact physical/use slices, stable handoff contract, bounded FFmpeg resources and regressions; 2026-12-18: audio-preserving opening fade and edit-bound downstream recovery"
     },
     "scripts/course_runner.py": {
-      "local_sha256": "d72cf11cf31509408304d14daf89afca9d2c714ae68c39cf3d67c3082d0c550b",
-      "reason": "Headless OTIO backend + engines/audio-route/package preflight gates + text_only final_pass block + observability traced_cli + Headless stage_router wiring and unfinished relocation journal preflight gate + P0 preflight healthy ffmpeg_env binary path execution + locked content routing contract; 2026-12-15: enforce editorial_qc_pass, emit pre-merge prompts, auto-continue pause classification, track-3 chanting 03 verification; v10: bound chanting review and frozen 03 plan, exact physical/use slices, stable handoff contract, bounded FFmpeg resources and regressions"
+      "local_sha256": "f2e8d7c99129d1fcf39e224742e96edec21d999def5a6db1a536009766a726f4",
+      "reason": "Headless OTIO backend + engines/audio-route/package preflight gates + text_only final_pass block + observability traced_cli + Headless stage_router wiring and unfinished relocation journal preflight gate + P0 preflight healthy ffmpeg_env binary path execution + locked content routing contract; 2026-12-15: enforce editorial_qc_pass, emit pre-merge prompts, auto-continue pause classification, track-3 chanting 03 verification; v10: bound chanting review and frozen 03 plan, exact physical/use slices, stable handoff contract, bounded FFmpeg resources and regressions. Report optional scheduler reminder on completed rough cuts (04cfd2c)."
     },
     "scripts/course_workflow.py": {
       "local_sha256": "245ae4d9c1d7b5e1d0b31030959c275b89f306bf47f1273aa7f91420735267ac",
@@ -164,8 +164,8 @@
       "reason": "Colleague hardening (enforce actual_listening_pass for final_pass + protected inserts export); 2026-12-15: enforce structural editorial_qc and editorial-qc.json SHA bindings"
     },
     "scripts/heygen_return.py": {
-      "local_sha256": "e78fce01b375cf6368f4a78786d93140074bbbe85b237cd5ba6cbdfd9c7525d4",
-      "reason": "RC18 heygen_return + observability traced_cli + propagate rate_adjustments and fine_edit_rate_review_items into handoff.json + P0 HTTP Range resumable download (206/200/416) + fsync atomic park + locked content routing contract; 2026-12-15: ingest protected_audio_actions and timeline_range into deduped rough_cut_reuse; v10: bound chanting review and frozen 03 plan, exact physical/use slices, stable handoff contract, bounded FFmpeg resources and regressions"
+      "local_sha256": "35cf1fd087e8f781a8bc894ddba57615695271b589be9ef62927efcdab5f0cae",
+      "reason": "RC18 heygen_return + observability traced_cli + propagate rate_adjustments and fine_edit_rate_review_items into handoff.json + P0 HTTP Range resumable download (206/200/416) + fsync atomic park + locked content routing contract; 2026-12-15: ingest protected_audio_actions and timeline_range into deduped rough_cut_reuse; v10: bound chanting review and frozen 03 plan, exact physical/use slices, stable handoff contract, bounded FFmpeg resources and regressions. Report optional scheduler reminder on verified returns (04cfd2c)."
     },
     "scripts/heygen_upload.py": {
       "local_sha256": "4614c867b041a9b1e84fc14f4c3faa8afc3ea7efd03076c1d269355c76378aed",
@@ -180,8 +180,8 @@
       "reason": "Fix subtitle_gap_boundary reuse unpacking gap_exception_ref + guard 02 subtitle_gap reuse + P0 O(log N) interval index & bisect across gap/disposition/role/reuse/residual scans"
     },
     "scripts/merge_policy.py": {
-      "local_sha256": "c77298686e5a5a84a11609405830e5120818c60166282be5019831c5872b9297",
-      "reason": "Protocol B resolve_acoustic_anchor_bindings (early_onset / late_onset_preroll / prev_tail_overlap)"
+      "local_sha256": "b7a1dff158ea6be44c31c25ebb2c1ee5f012e103459fa55232bc72c3acccc8b2",
+      "reason": "Protocol B resolve_acoustic_anchor_bindings (early_onset / late_onset_preroll / prev_tail_overlap). Validate the counter and unit of each confirmed locale."
     },
     "scripts/merged_workbook.py": {
       "local_sha256": "d4322ee40b040001ee3fb2a962d36574b00de2228c39418b3e280dc0146873cd",
@@ -228,8 +228,8 @@
       "reason": "RC18 targeted evidence reuse + Headless parallel extraction with macOS VideoToolbox acceleration + traced_cli + P0 healthy ffmpeg_env + single stereo decode + L==R mono VAD dedup"
     },
     "scripts/subtitles.py": {
-      "local_sha256": "5765a8af09a2b55da0bf74add48c3ccd6914c9b34814e01afbc6cb378ae2d9df",
-      "reason": "Protocol B acoustic_anchor_bindings + per-group effective_rate (>= base_rate) support with verbatim text and rate-floor verification; 2026-12-19: clamp short neighbouring cue overlaps at confirmed recitation edges"
+      "local_sha256": "96ea127f3f25e8c1b4d26940bff1049e3bf5f3f5db3196276b00b90027ef2dfa",
+      "reason": "Protocol B acoustic_anchor_bindings + per-group effective_rate (>= base_rate) support with verbatim text and rate-floor verification; 2026-12-19: clamp short neighbouring cue overlaps at confirmed recitation edges. Count hiragana, Hindi syllables and characters including spaces."
     },
     "scripts/test_confirmed_language_rates.py": {
       "local_sha256": "db89389219c0a057a51b99a239713fc2e7a92868ff50e5378ef5df5c98f35664",

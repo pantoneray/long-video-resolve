@@ -44,7 +44,7 @@ description: 基于长视频处理 RC19 业务规则，使用前台 Agent、Pyth
    - **问答 (`qa`)**：`qa.interpreted`（Tier H，双向口译不对称删留 + 高频多角色协议 B + 短句逐句成组）、`qa.direct_dialogue`（Tier M，无口译现场问答）、`qa.card_reading`（Tier L，念纸条问答）。
    - **课程 (`course`)**：`course.standard` / `course.ppt_heavy`（Tier L，关口译与 Stage 3，正片默认 0 删剪，算力集中于**锚点与保护**：无字幕与有字幕藏文念诵双形态原声画替换、堪布笑与语态切换、**无观众画面的纯声学+字幕台下互动**、防日常比划泛滥的特殊手势、PPT/播放视频中插与补讲）。
    - **无字幕念咒与保护区**：原声中堪布无字幕念咒/念诵绝不在粗剪一刀切除，须随片保留在 `02.otio`（`mode: "replace"`），同时提取至 `03.otio` V3（`念咒保护` / `念咒###` / 青色标记）、`protected-inserts.json` 与 `handoff.json` 供精剪恢复原声画。
-   - **合并字幕 120 秒上限、主动汇报与重译验证**：11 语种默认分组时长上限升至 **`120s`**（`language-rates.json` / `chinese-master`），不再因 `no-dub-*` 微锚点或 `Purple` 视觉标记提前拆碎连续讲解；合并前主动提示汇报粗剪结果与 6 大卡点（`human_review_prompt`），导入达芬奇 `04` 轴后主动提示请人工复看；若个别语种超倍速重译，须先过 `delivery_plan.py verify-retranslation` 达标并重走 `merge` 生成新回执后方可同步回 `04` 轴。
+   - **合并字幕 120 秒上限、主动汇报与重译验证**：17 语种默认分组时长上限升至 **`120s`**（`language-rates.json` / `chinese-master`），不再因 `no-dub-*` 微锚点或 `Purple` 视觉标记提前拆碎连续讲解；合并前主动提示汇报粗剪结果与 6 大卡点（`human_review_prompt`），导入达芬奇 `04` 轴后主动提示请人工复看；若个别语种超倍速重译，须先过 `delivery_plan.py verify-retranslation` 达标并重走 `merge` 生成新回执后方可同步回 `04` 轴。
    - **自动续跑原则**：普通可自愈失败或停顿由脚本标为 `auto_continue: true`、`requires_user_input: false`，Agent 应按引导自动修复续跑，勿反复停下问用户；仅在真实缺人工输入/审阅/授权时才向用户提问。
    - **严格目录与交付/上传命名（建档前先问用户存放位置）**：Skill 绝不写死任何个人本机路径；新建课程工作区前，若用户未明确指定存放位置（或已有课程目录），**Agent 必须先询问用户项目存放在本机哪个根目录**，严禁自行在桌面、仓库或猜测路径下新建目录，确认后通过 `--root` / `intake.json` 传入用户指定路径。工程根固定严格保留 6 目录（`xx资料`/`xx视频素材`/`xx音频素材`/`xx模版文件`/`xx经堂场景`/`临时`），严禁删改或向根目录散落临时文件（`workspace_guard.py check --strict`）；MOV 底板、合并外传 SRT 与 HeyGen 视频/SRT/项目标题均统一使用 `delivery_name()` 规范，严禁自造 `-段01` 或上传裸 `merged.srt`。
    以下 `<python>` 均指当前虚拟环境完整解释器（禁止假定 PATH 上存在裸 `python`）。
@@ -91,6 +91,8 @@ description: 基于长视频处理 RC19 业务规则，使用前台 Agent、Pyth
 `heygen_upload.py` 的 `REQUIRED_HEYGEN_PROOFREAD_SETTINGS` 是唯一代码合同来源；初次 `intent.json`、后续语种包与新登记的 `proofread.json` 均保存顶层固定字段及 `proofread_settings`。新建/登记/网页提交必须完整核验；旧账本缺新增字段仅允许只读续跑核对，禁止据此重传或猜填设置，任何显式违规仍硬拦截。API 仅发送正式字段，`keep_background_sound` 是 `disable_music_track` 的反义合同字段，`proofread_before_translate` 由 `/v3/video-translations/proofreads` 路由落实，`generation_allowed` 是本地禁止自动生成的门禁。
 
 ## 变更记录
+
+- 2026-12-30 合并字幕新增西班牙语和瑞典语每分钟 800 个字母或数字，阿语每分钟 700 字、粤语每分钟 400 字（这两种计入空格），均不计标点。印地语按每秒 5.8 个音节初估，日语按转为平假名后的每秒 7 字初估，忽略空格与标点。读音估算只用于计时，不改写译稿。人名和多音字请结合试读复核。
 
 - 2026-12-28：按个人使用场景更新说明，操作命令与剪辑规则保持不变。
 

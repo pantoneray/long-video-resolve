@@ -16,6 +16,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from fractions import Fraction
 import html
 import json
+import re
 import os
 from pathlib import Path
 import sys
@@ -40,6 +41,12 @@ from subtitles import count_units, parse, serialize
 
 # Canonical aliases for auto-discovering language SRT files inside --srt-dir
 EXTRA_ALIASES = {
+    'es': ['西语', '西班牙文', 'spanish', 'español'],
+    'sv': ['瑞典文', 'swedish', 'svenska'],
+    'hi': ['印地文', 'hindi', 'हिन्दी'],
+    'ja': ['日文', '日本語', 'japanese'],
+    'ar': ['阿语', '阿拉伯文', 'arabic'],
+    'yue': ['广东话', '粵語', 'cantonese'],
     'uk': ['乌克兰语', '乌克兰', 'ukrainian', 'uk'],
     'it': ['意大利语', '意大利', 'italian', 'it'],
     'mg': ['马达加斯加语', '马达加斯加', '马尔加什语', 'malagasy', 'mg'],
@@ -141,7 +148,8 @@ def discover_languages_from_dir(
                 if p in used_paths:
                     continue
                 stem_l = p.stem.lower()
-                if any((len(a) >= 2 and a.lower() in stem_l) for a in aliases):
+                if any((re.search(r'(?<![a-z])' + re.escape(a.lower()) + r'(?![a-z])', stem_l)
+                        if a.isascii() else a.lower() in stem_l) for a in aliases):
                     matched = p
                     break
         if matched is not None:
@@ -265,6 +273,7 @@ def _merge_one_worker(job: dict) -> dict:
             'srt_path': str(srt_path),
             'xlsx_path': str((receipt.get('xlsx') or {}).get('path') or ''),
             'blocks': len(cues),
+            'rate_unit': pol['rate_unit'], 'counter': pol['counter'], 'units': eff_chars,
             'effective_chars': eff_chars,
             'effective_cpm': eff_cpm,
             'limit_cpm': pol['rate'],
@@ -298,12 +307,14 @@ def render_batch_merge_html(summary: dict, out_path: Path) -> Path:
     for r in summary.get('languages') or []:
         ok = r.get('status') == 'ready'
         badge = '<span class="ok">READY</span>' if ok else f'<span class="err">{html.escape(str(r.get("status")))}</span>'
+        label = {'hiragana':'假名', 'hindi_syllables':'音节', 'letters_digits_spaces':'字符含空格',
+                 'whitespace_words':'词'}.get(r.get('counter'), '有效字符')
         rows_html.append(
             f'<tr>'
             f'<td><strong>{html.escape(r.get("name",""))}</strong> ({html.escape(r.get("code",""))})</td>'
             f'<td>{badge}</td>'
             f'<td>{r.get("blocks", "-")}</td>'
-            f'<td>{r.get("effective_cpm", "-")} / {r.get("limit_cpm", "-")}</td>'
+            f'<td>{r.get("effective_cpm", "-")} / {r.get("limit_cpm", "-")} {label}/分</td>'
             f'<td class="apricot">{r.get("apricot_count", 0)}</td>'
             f'<td class="choc">{r.get("chocolate_count", 0)}</td>'
             f'<td>{r.get("max_speedup_ratio", "-")}x</td>'
@@ -336,7 +347,7 @@ th{{background:#f6f8fa}}
   <div class="card"><div class="k">Chocolate 精剪必查 (&gt;1.25x)</div><div class="v">{summary.get('total_chocolate')}</div></div>
 </div>
 <table><thead><tr>
-  <th>语种</th><th>状态</th><th>块数</th><th>有效字符/分 (上限)</th><th>Apricot</th><th>Chocolate</th><th>最大倍速</th><th>单语耗时</th>
+  <th>语种</th><th>状态</th><th>块数</th><th>实际语速 / 基准语速</th><th>Apricot</th><th>Chocolate</th><th>最大倍速</th><th>单语耗时</th>
 </tr></thead><tbody>{''.join(rows_html)}</tbody></table>
 </body></html>"""
     out_path.parent.mkdir(parents=True, exist_ok=True)
