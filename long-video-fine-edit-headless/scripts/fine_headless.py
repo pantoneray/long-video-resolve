@@ -2191,7 +2191,7 @@ def execute(rt,handoff,course,args):
     selected = None
     rt.active_stage = '5.1_alignment'
     config_key = None
-    adapter_message = 'This language has no verified local acoustic adapter'
+    adapter_message = '未找到已验证的本语种拍屏配置。参照 references/alignment.md，使用 scripts/alignment_tools.py 准备并核对短样。'
     registry = None if args.config else (args.adapter_registry or
                Path.home()/'.config'/'resolve-fine'/'alignment-adapters.json')
     try:

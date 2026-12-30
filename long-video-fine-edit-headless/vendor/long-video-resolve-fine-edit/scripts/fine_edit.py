@@ -16,6 +16,9 @@ from tempfile import TemporaryDirectory
 
 # The two working skills are co-located. Use their shared local frame and SDK helpers.
 _shared=Path(__file__).resolve().parents[2]/'long-video-resolve'
+if __name__ == '__main__':
+    # A standalone sample also needs the host Skill's observability module.
+    sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'scripts'))
 sys.path.insert(0,str(_shared/'scripts'))
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from course_plan import frame_cues, load, require, safe, sha

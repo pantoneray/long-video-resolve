@@ -87,7 +87,7 @@ def checkpoints(audit,observations,raw,audio):
   if observed:
    lexical=observed.get(str(row['index']),{});ratio=lexical.get('greedy_text_match_ratio',0)
   else:
-   expected=row.get('normalized_indonesian','').replace(' ','')
+   expected=row.get('normalized_'+audit.get('language','indonesian'),'').replace(' ','')
    decoded=audit.get('greedy_diagnostic_text','').replace(' ','')
    if expected and expected in decoded:ratio=1.0
    elif expected and decoded:
@@ -112,8 +112,9 @@ def run(args):
  if len({x.resolve() for x in [args.audio,args.target,args.aligned,args.report]})!=4:raise ValueError('Inputs/outputs must be distinct paths')
  env=os.environ.copy();env.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',HF_DATASETS_OFFLINE='1',
     HF_HUB_DISABLE_XET='1',TOKENIZERS_PARALLELISM='false',PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1')
- env['HF_HUB_CACHE']=str(Path(cfg['model_folder']).parents[2])
- with file_lock(cfg['inference_lock'],error_cls=BlockingIOError):
+ if not cfg.get('bundled') or cfg['model_group'] in ('omni','swedish'):
+  env['HF_HUB_CACHE']=str(Path(cfg['model_folder']).parents[2])
+ with file_lock(cfg['inference_lock'],wait=bool(cfg.get('bundled')),timeout=14400,error_cls=BlockingIOError):
   with tempfile.TemporaryDirectory(prefix='.team-ctc-',dir=args.aligned.parent) as temp:
    temp=Path(temp);shown=temp/'team-display.srt';audit_path=temp/'team-audit.json';observed=temp/'observations.json'
    command=[sys.executable,str(Path(__file__).with_name('team_ctc_worker.py')),'--runtime',str(args.runtime),
@@ -129,7 +130,7 @@ def run(args):
     'output_timing':'raw-acoustic','display_policy_applied':False,'checkpoints':checks,
     'status':'acoustic-checkpoints-pass' if all(x['matched'] for x in checks.values()) else 'needs-acoustic-review',
     'raw_intervals':raw,'team_audit':audit,'greedy_observations':obs,
-    'source_zip_sha256':cfg['source_zip_sha256'],'runtime_sha256':sha(args.runtime),
+    **({'bundled_source_sha256':cfg['bundled_source_sha256']} if cfg.get('bundled') else {'source_zip_sha256':cfg['source_zip_sha256']}),'runtime_sha256':sha(args.runtime),
     'adapter_sha256':sha(__file__),'worker_sha256':sha(Path(__file__).with_name('team_ctc_worker.py')),
     'human_reviewed':False,'sample_accuracy_verified':False,
     'raw_timing_provenance':{'fields':['raw_start','raw_end'],'team_display_policy':audit['display_policy'],

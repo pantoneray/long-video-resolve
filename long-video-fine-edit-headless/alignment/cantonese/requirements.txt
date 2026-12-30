@@ -1,0 +1,8 @@
+modelscope>=1.18.0
+qwen-asr>=0.0.6
+torch>=2.4.0
+numpy>=1.26.0
+soundfile>=0.12.1
+requests>=2.32.0
+tqdm>=4.66.0
+srt==3.5.3

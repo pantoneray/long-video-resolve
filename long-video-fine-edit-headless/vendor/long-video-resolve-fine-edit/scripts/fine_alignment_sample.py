@@ -33,11 +33,16 @@ def validate_raw_contract(config,report,aligned):
 
 def sample_alignment(manifest_path,output,registry_path,explicit_config=None):
     manifest=load(manifest_path);code=manifest['language_code']
-    require(manifest.get('schema')==1 and code in ('my','tr','ta','he','uk','it','id','mg','mn','de','fr'),
+    require(manifest.get('schema')==1 and code in ('my','tr','ta','he','uk','it','id','mg','mn','de','fr','sv','ar','hi','yue','pl','ja','ru','es','pt'),
             '无效的同语种测试清单')
     media=bound_file(manifest['media']);target=bound_file(manifest['srt'])
-    registry=load(registry_path);entry=registry['languages'][code]
-    config_path=explicit_config or bound_file(entry['config']);config=load(config_path)
+    if explicit_config:
+        config_path=explicit_config
+    else:
+        registry=load(registry_path)
+        entry=registry['languages'][code]
+        config_path=bound_file(entry['config'])
+    config=load(config_path)
     require(config['language_code']==code and config['method']=='acoustic','样例与配置语种不符')
     output=output.resolve();output.mkdir(parents=True,exist_ok=True)
     require(not (media.is_relative_to(output) or target.is_relative_to(output)),
@@ -105,7 +110,7 @@ def sample_alignment(manifest_path,output,registry_path,explicit_config=None):
             result.update(status='pending-sample-failed',error=str(exc))
         result['time']=datetime.now(timezone.utc).isoformat();write(output/'result.json',result)
         # A machine run or score alone cannot promote a local registration.
-        if result['unified_entry_test_passed']:
+        if result['unified_entry_test_passed'] and not explicit_config:
             require(load(registry_path)==registry,'测试期间本机登记已改变，不覆盖')
             entry.update(status='verified-local',evidence=str(output/'result.json'),validation=record(output/'result.json'))
             entry['installation'].update(unified_entry_test_passed=True,accuracy_verified=True,missing=[])

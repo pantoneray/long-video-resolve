@@ -1,0 +1,11 @@
+# Versions used for the first CPU validation; no torchaudio dependency.
+torch==2.1.2
+transformers==4.30.2
+numpy==1.26.2
+scipy==1.16.3
+srt==3.5.3
+psutil==5.9.5
+huggingface-hub==0.36.0
+matplotlib==3.10.8
+
+num2words==0.5.14

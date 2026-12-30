@@ -1,5 +1,7 @@
 # 长视频粗剪与精剪 · 19 语种原生字幕
 
+[拍屏工具与使用方法](long-video-fine-edit-headless/references/alignment.md) · 精剪自带 19 种语言的拍屏源码，另附葡萄牙语。模型按需准备，日语和俄语先试用并听审。
+
 **已经装过？** 保存字体 ZIP，无需解压。把[更新指令](docs/update.md)发给电脑上的 AI，它会直接从这个分支更新。
 
 [打开两页图文手册（PDF）](docs/guide-19.pdf) · 从粗剪、配音或精剪接着做。

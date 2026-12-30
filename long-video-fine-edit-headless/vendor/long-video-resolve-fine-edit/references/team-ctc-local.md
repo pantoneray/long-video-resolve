@@ -1,3 +1,5 @@
+> 此页仅供已经使用旧 ZIP 的设备维护。新安装按[内置拍屏说明](../../../references/alignment.md)操作，无需另取源码 ZIP。
+
 # 在 Mac 上安装和使用 CTC
 
 本页只负责安装、适配和样例验证，不连接 Resolve／HeyGen，不改课程工程。工具包 ZIP 路径、SHA256 和语言目录映射读取 `~/.config/resolve-fine/alignment-adapters.json` 的 `sources.team-ctc` 与 `languages`。无需重新下载源码仓库，也不修改随包源码。
