@@ -12,3 +12,7 @@
 5. 公布 Release 链接、涉及的语种和升级步骤。安装器从上一次安装复用匹配字体。失败时按[回退步骤](use.md)恢复旧版，保留旧 Release。
 
 仅发布现有规则能容纳的模板。需要更改基础字体清单、复杂字形定位、已有 11 语种或公共规则时，由维护者单独处理并重新做回归。
+
+## v1.0.4 附件
+
+剪辑安装包仍由 git archive 生成，不含字体。另附 `long-video-title-fonts-ur-bn-v1.0.4.zip`，仅放入 ur 和 bn 模板登记的两款原版开源 Noto 字体及各自的 OFL.txt，目录结构为 release-fonts/ur 和 release-fonts/bn。两份 ZIP 共用 SHA256SUMS。授权合并包和系统字体禁止公开。

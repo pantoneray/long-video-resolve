@@ -5,6 +5,10 @@ description: 以已核验的 HeyGen 多语种回片和 handoff.json 进行 RC19 
 
 # Headless 精剪
 
+变更记录 2026-12-31 · 乌尔都语和孟加拉语右下角标三行两端对齐。只调整第二、三行词间距，保留原字体、字号与行距。同步波兰语合并字幕语速，每分钟 750 个有效字符。
+
+变更记录 2026-12-31 · 新增乌尔都语（巴基斯坦，ur-PK → ur，Noto Sans Arabic，右向左）和孟加拉语（孟加拉国，bn-BD → bn，Noto Sans Bengali）飞标。沿用演讲、问答、课程规则。仅限飞标，正文字幕与对齐工具按各自配置核验。
+
 变更记录 2026-12-30 · [拍屏工具](references/alignment.md)随本包安装。按每份 handoff 的 language_code 选择，复用已验证配置。缺配置时先读上述说明并用 `scripts/alignment_tools.py` 准备对应语种，单课传 `--config`，批量按任务传 `config`。不要求另取源码 ZIP。日语、俄语试用须听审，MFA 必须人工复核，禁止自动标记已验收。
 
 变更记录 2026-12-30 · 仅在可见中文正文含藏文时，对藏文使用 Microsoft Himalaya Regular 5.00。缺字或缺字体时请提示补齐，不得换成 Himalaya-SN。含藏文的中文行在达芬奇使用 V5 透明图，修改时需重新排版。见[混排说明](references/native-19.md#中文字幕中的藏文)。

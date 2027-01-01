@@ -79,6 +79,18 @@
       "rate": 400,
       "counter": "letters_digits_spaces",
       "rate_unit": "characters_with_spaces_per_minute"
+    },
+    "ur": {
+      "name": "乌尔都语（巴基斯坦）",
+      "rate": 650
+    },
+    "bn": {
+      "name": "孟加拉语（孟加拉国）",
+      "rate": 650
+    },
+    "pl": {
+      "name": "波兰语",
+      "rate": 750
     }
   }
 }

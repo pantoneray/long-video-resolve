@@ -28,6 +28,10 @@ def canonical_locale(value):
     f.require(isinstance(value,str) and value.strip(),'缺目标语种')
     value=value.strip().casefold()
     if value=='id-id':return 'id'
+    if 'bn' in LOCALES and value in {'bn-bd','bn_bd','孟加拉语(孟加拉国)','bangla','bengali','bangla (bangladesh)','bengali (bangladesh)','孟加拉语','বাংলা'}:
+        return 'bn'
+    if 'ur' in LOCALES and value in {'ur-pk','ur_pk','urdu','urdu (pakistan)','乌尔都语（巴基斯坦）','乌尔都语(巴基斯坦)','اردو'}:
+        return 'ur'
     for code,names in LOCALES.items():
         if value==code or value in {x.casefold() for x in names}:return code
     status = f.ASSETS.parents[3]/'assets/title-status.json'

@@ -1,0 +1,119 @@
+{
+  "schema": "title-v1",
+  "locale": "ur",
+  "language": "乌尔都语",
+  "direction": "rtl",
+  "topic": {
+    "font": "Noto Sans Arabic",
+    "style": "Bold",
+    "px": 51,
+    "spacing": 0,
+    "space": 0
+  },
+  "metadata": {
+    "font": "Noto Sans Arabic",
+    "style": "Medium",
+    "px": 38,
+    "spacing": 0,
+    "space": 0
+  },
+  "speaker": {
+    "font": "Noto Sans Arabic",
+    "style": "SemiBold",
+    "px": 52,
+    "spacing": 0,
+    "space": 0,
+    "text": "کھینپو سودارگیے کا خطاب"
+  },
+  "badge": [
+    {
+      "font": "Noto Sans Arabic",
+      "style": "Bold",
+      "px": 45,
+      "spacing": 0,
+      "space": 0,
+      "text": "اے آئی سے تیار کردہ"
+    },
+    {
+      "font": "Noto Sans Arabic",
+      "style": "Regular",
+      "px": 34,
+      "spacing": 0,
+      "space": 2.35,
+      "text": "ترجمہ اور لبوں کی ہم آہنگی"
+    },
+    {
+      "font": "Noto Sans Arabic",
+      "style": "Regular",
+      "px": 34,
+      "spacing": 0,
+      "space": 2.6,
+      "text": "اصل مواد اور حقیقی مناظر"
+    }
+  ],
+  "gap": 9,
+  "examples": {
+    "short": {
+      "title": "زندگی میں خوشی کا راز",
+      "venue": "جامعہ کراچی، پاکستان",
+      "date": "05/05/2024",
+      "qa": "سوال و جواب"
+    },
+    "medium": {
+      "title": "اپنی زندگی میں سکون کیسے پائیں؟",
+      "venue": "پنجاب یونیورسٹی، لاہور",
+      "date": "12/08/2024",
+      "qa": "سوال و جواب"
+    },
+    "long": {
+      "title": "دوسروں کی مدد سے ہمیں خوشی کیوں ملتی ہے؟",
+      "venue": "اسلام آباد کی قائداعظم یونیورسٹی",
+      "date": "22/10/2024",
+      "qa": "سوال و جواب"
+    }
+  },
+  "font_dependencies": [
+    {
+      "family": "Noto Sans Arabic",
+      "style": "Bold",
+      "postscript": "NotoSansArabic-Bold",
+      "face_index": 0,
+      "variation_values": {
+        "2003265652": 700
+      },
+      "sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+      "version": "2.011993"
+    },
+    {
+      "family": "Noto Sans Arabic",
+      "style": "Medium",
+      "postscript": "NotoSansArabic-Medium",
+      "face_index": 0,
+      "variation_values": {
+        "2003265652": 500
+      },
+      "sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+      "version": "2.011993"
+    },
+    {
+      "family": "Noto Sans Arabic",
+      "style": "Regular",
+      "postscript": "NotoSansArabic-Regular_Regular",
+      "face_index": 0,
+      "variation_values": {},
+      "sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+      "version": "2.011993"
+    },
+    {
+      "family": "Noto Sans Arabic",
+      "style": "SemiBold",
+      "postscript": "NotoSansArabic-SemiBold",
+      "face_index": 0,
+      "variation_values": {
+        "2003265652": 600
+      },
+      "sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+      "version": "2.011993"
+    }
+  ]
+}

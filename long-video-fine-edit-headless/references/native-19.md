@@ -16,7 +16,7 @@ python -B tools/native_fonts.py --kit "<合并字体 ZIP>" --out "<新的原生�
 
 ## 换机核对
 
-下面的 F 指已安装的 long-video-fine-edit-headless 目录。先运行字体检查，再核对基础飞标。8 个扩展语种在安装时各复核 24 张，须逐一查看 title_languages 为 verified 和 subtitle_languages 为 fonts-ready。基础飞标 88 张的 mismatched 应为空。
+下面的 F 指已安装的 long-video-fine-edit-headless 目录。先运行字体检查，再核对基础飞标。10 个扩展飞标语种安装时各复核 24 张，逐一查看 title_languages 为 verified。原有 8 个扩展正文语种另查 subtitle_languages 为 fonts-ready。乌尔都语（巴基斯坦）与孟加拉语（孟加拉国）本次仅新增飞标和合并语速。两款开源飞标字体由 v1.0.4 单独的开源字体附件提供，核验后解压到仓库根目录，旧授权包继续复用。基础飞标 88 张的 mismatched 应为空。
 
 ~~~sh
 python "<F>/scripts/fine_review_resolve.py" --check-fonts all

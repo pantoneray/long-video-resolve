@@ -12,6 +12,8 @@ from subtitles import Cue, count_units, merge, parse, serialize, sha, translate
 class SpeechRates(unittest.TestCase):
     def test_merge(self):
         for lang, text, units, rate in (
+            ('pl-PL','Zażółć gęślą jaźń! 12',17,750),
+            ('ur-PK','سَلام، ۱۲!',6,650), ('bn-BD','বাংলা ১২৩।',5,650),
             ('es','¿Qué tal 12?',8,800), ('sv','Å ä ö, 123.',6,800),
             ('hi','नमस्ते भारत',5,348), ('ja','こんにちは、世界！',8,420),
             ('yue','你 好， 3！',5,400), ('ar','س ل، ١.',5,700),
@@ -32,6 +34,40 @@ class SpeechRates(unittest.TestCase):
                 self.assertEqual(cue.lines,(text,'中文'))
                 self.assertEqual(audit['groups'][0]['units'],units)
                 self.assertLessEqual(abs(cue.end - expected_duration(units,rate)),1)
+
+    def test_regional_rates(self):
+        for code, name in [('ur-PK','乌尔都语（巴基斯坦）'),('bn-BD','Bangla (Bangladesh)')]:
+            policy = language_policy(code)
+            self.assertEqual(policy, language_policy(name))
+            self.assertEqual(policy, language_policy(code[:2]))
+            self.assertEqual(expected_duration(650, policy['rate']), 60000)
+            with self.assertRaises(ValueError):
+                language_policy(code, {'rate': 700})
+            with tempfile.TemporaryDirectory() as tmp:
+                for label in (name, code, code.replace('-', '_')):
+                    p = Path(tmp)/('课_' + label + '.srt')
+                    p.touch()
+                    self.assertEqual([x['code'] for x in discover_languages_from_dir(Path(tmp), only_codes=[code])], [code[:2]])
+                    p.unlink()
+                (Path(tmp)/(code[:2]+'-IN.srt')).touch()
+                self.assertFalse(discover_languages_from_dir(Path(tmp), only_codes=[code]))
+
+    def test_polish_rate_and_discovery(self):
+        policy = language_policy('pl')
+        self.assertEqual(policy['counter'], 'unicode_letters_digits')
+        self.assertEqual(policy['rate'], 750)
+        self.assertEqual(expected_duration(750, policy['rate']), 60000)
+        with self.assertRaises(ValueError):
+            language_policy('pl-PL', {'rate': 650})
+        with tempfile.TemporaryDirectory() as tmp:
+            for label in ('pl','pl-PL','pl_PL','波兰语','Polish','Polski','język polski'):
+                self.assertEqual(language_policy(label), policy)
+                path = Path(tmp)/('课_' + label + '.srt')
+                path.touch()
+                for codes in (None, ['pl-PL']):
+                    found = discover_languages_from_dir(Path(tmp), only_codes=codes)
+                    self.assertEqual([item['code'] for item in found], ['pl'])
+                path.unlink()
 
     def test_kana(self):
         self.assertEqual(hiragana_reading('東京、テスト。'), 'とうきょうてすと')

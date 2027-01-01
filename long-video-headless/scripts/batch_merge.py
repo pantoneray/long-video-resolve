@@ -36,11 +36,12 @@ from delivery_plan import (
     subtitle_boundaries,
     team_merge,
 )
-from merge_policy import language_policy
+from merge_policy import REGIONAL_ALIASES, language_policy, regional_code
 from subtitles import count_units, parse, serialize
 
 # Canonical aliases for auto-discovering language SRT files inside --srt-dir
 EXTRA_ALIASES = {
+    **REGIONAL_ALIASES,
     'es': ['西语', '西班牙文', 'spanish', 'español'],
     'sv': ['瑞典文', 'swedish', 'svenska'],
     'hi': ['印地文', 'hindi', 'हिन्दी'],
@@ -123,7 +124,7 @@ def discover_languages_from_dir(
 ) -> list[dict]:
     """Discover language SRTs inside srt_dir using canonical names and ISO codes."""
     catalog = _load_language_catalog()
-    target_codes = [c.lower() for c in (only_codes or list(catalog.keys()))]
+    target_codes = list(dict.fromkeys(regional_code(c) for c in (only_codes or catalog)))
     srt_files = sorted(p for p in srt_dir.glob('*.srt') if p.is_file() and not p.name.startswith('.'))
 
     found = []
@@ -148,6 +149,10 @@ def discover_languages_from_dir(
                 if p in used_paths:
                     continue
                 stem_l = p.stem.lower()
+                region = {'ur': 'pk', 'bn': 'bd', 'pl': 'pl'}.get(code)
+                if region and re.search(
+                    rf'(?<![a-z]){code}[-_](?!{region}(?![a-z]))[a-z]{{2}}(?![a-z])', stem_l):
+                    continue
                 if any((re.search(r'(?<![a-z])' + re.escape(a.lower()) + r'(?![a-z])', stem_l)
                         if a.isascii() else a.lower() in stem_l) for a in aliases):
                     matched = p
@@ -433,8 +438,8 @@ def run_batch_merge(
         require(lang_entries, f'在 {srt_dir} 中未找到匹配语种的 .srt 文件')
 
     if only_languages:
-        want = {c.lower() for c in only_languages}
-        lang_entries = [e for e in lang_entries if str(e['code']).lower() in want]
+        want = {regional_code(c) for c in only_languages}
+        lang_entries = [e for e in lang_entries if regional_code(str(e['code'])) in want]
         require(lang_entries, f'过滤语种 {sorted(want)} 后无匹配条目')
 
     source_cues = parse(chinese_path.read_bytes()).cues
@@ -442,7 +447,7 @@ def run_batch_merge(
     prep_dir.mkdir(parents=True, exist_ok=True)
     jobs = []
     for entry in lang_entries:
-        code = str(entry['code']).lower()
+        code = regional_code(str(entry['code']))
         name = str(entry.get('name') or _load_language_catalog().get(code, {}).get('name') or code)
         ver = str(entry.get('team_version') or team_version)
         src_srt = Path(entry['srt_path']).resolve()

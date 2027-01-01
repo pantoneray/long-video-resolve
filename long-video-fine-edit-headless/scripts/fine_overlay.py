@@ -323,7 +323,7 @@ def verify_qa_title_rows(fitted, review, *, scheduled_roles=None, locale=None, s
              if field['visible_px'][1] >= top - 1 and field['visible_px'][3] <= bottom + 1]
             for _, top, _, bottom in rows
         ]
-        rtl_ar = bool(standard_layout) and role == 'target_course' and locale == 'ar'
+        rtl_ar = bool(standard_layout) and role == 'target_course' and locale in ('ar', 'ur')
         bottom_row = [date, second_line] if rtl_ar else [second_line, date]
         require([[field['text'] for field in row] for row in visible] == [[first_line], bottom_row],
                 f'{role}: 问答飞标行序须为「{first_line}」／「{bottom_row[0]}＋{bottom_row[1]}」')

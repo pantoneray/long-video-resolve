@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-This repository (`v1.0.2`) bundles or references the following third-party components.
+This repository (`v1.0.4`) bundles or references the following third-party components.
 
 ## 1. `@ffmpeg/core` (WebAssembly FFmpeg Core)
 
@@ -31,3 +31,7 @@ Installed separately via `pip` / system package managers (not vendored in this r
 - `FFmpeg` / `FFprobe` (with `libass` / `libx264` / `ffv1` / `aac`)
 - `Node.js >= 18`
 - Python 3.12 packages listed in `requirements.txt` (`numpy`, `Pillow`, `fonttools`, `scenedetect`, `faster-whisper`, `opencv-python-headless`, `onnxruntime`, `sherpa-onnx`, `huggingface-hub`, `OpenTimelineIO`, `zstandard`).
+
+## 4. Supplemental title fonts in the v1.0.4 release ZIP
+
+The separate `long-video-title-fonts-ur-bn-v1.0.4.zip` attachment includes unmodified Noto Sans Arabic and Noto Sans Bengali variable fonts. Copyright 2022 The Noto Project Authors. The SIL Open Font License 1.1 accompanies each family under `release-fonts/ur/OFL.txt` and `release-fonts/bn/OFL.txt`. These files are separate from the private font kit.

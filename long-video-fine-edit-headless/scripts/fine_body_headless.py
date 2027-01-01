@@ -170,6 +170,10 @@ def prepare_render_faces(required, supplied, directory, runtime, text, scope, *,
             require(index==expected['face_index'], '飞标字形索引不符')
         alias = f"RC19{scope}{provided['sha256'][:12]}F{index}{face['style'].replace(' ','')}"
         characters = ''.join(sorted(set(text)))
+        if title_locale == 'bn' and scope == 'Title':
+            # Preserve both parts of split vowels during Bengali shaping.
+            import unicodedata
+            characters = ''.join(sorted(set(text + unicodedata.normalize('NFD', text))))
         glyph_key = sha256(characters.encode('utf8')).hexdigest()[:12]
         derived = directory/(alias+'-'+glyph_key+'.ttf')
         with TTFont(source,fontNumber=index,recalcTimestamp=False) as font:

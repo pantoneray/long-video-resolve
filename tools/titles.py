@@ -246,6 +246,10 @@ def main():
     ap.add_argument('--previous-skill',type=Path,help=argparse.SUPPRESS)
     a=ap.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
+        # The versioned release ZIP supplies only the two OFL title families.
+        bundled = ROOT / 'release-fonts'
+        if bundled.is_dir() and a.command != 'fonts':
+            a.title_fonts.append(bundled)
         a.title_fonts=[font_folder(p,Path(tmp)/str(i)) for i,p in enumerate(a.title_fonts)]
         execute(a)
 
@@ -283,9 +287,16 @@ def execute(a):
                 continue
             status[code]=dict(status='verified',images=24)
         if a.command=='integrate':
+            licenses = []
+            for code in ('ur', 'bn'):
+                notice = ROOT / 'release-fonts' / code / 'OFL.txt'
+                if status.get(code, {}).get('status') == 'verified' and notice.is_file():
+                    dest = skill / 'assets/title-fonts' / code / 'OFL.txt'
+                    shutil.copyfile(notice, dest)
+                    licenses.append(dest)
             save(skill/'assets/title-status.json',status)
             package=load(skill/'PACKAGE.json')
-            for path in [skill/'assets/title-status.json',*(skill/'assets/title-fonts').rglob('*.ttf'),
+            for path in [skill/'assets/title-status.json',*licenses,*(skill/'assets/title-fonts').rglob('*.ttf'),
                          *(skill/'assets/body-fonts').glob('*')]:
                 if path.is_file():
                     package['files'][path.relative_to(skill).as_posix()]=digest(path)

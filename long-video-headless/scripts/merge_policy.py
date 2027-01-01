@@ -121,8 +121,24 @@ def confirmed_profiles():
     return json.loads((Path(__file__).resolve().parents[1]/'assets/language-rates.json').read_text())
 
 
+REGIONAL_ALIASES = {
+    'pl': ('pl-pl', 'pl_pl', '波兰语', '波兰文', 'polish', 'polski', 'język polski'),
+    'ur': ('ur-pk', 'ur_pk', 'urdu', 'urdu (pakistan)', '乌尔都语', '乌尔都语（巴基斯坦）', '乌尔都语(巴基斯坦)', 'اردو'),
+    'bn': ('bn-bd', 'bn_bd', 'bangla', 'bengali', 'bangla (bangladesh)', 'bengali (bangladesh)',
+           '孟加拉语', '孟加拉语（孟加拉国）', '孟加拉语(孟加拉国)', 'বাংলা'),
+}
+
+
+def regional_code(language):
+    value = (language or '').strip().lower()
+    return next((k for k, names in REGIONAL_ALIASES.items() if value in names), value)
+
+
 def language_policy(language, configured=None):
-    language = (language or '').lower().replace('_','-').split('-')[0]
+    language = regional_code(language).replace('_','-')
+    primary = language.split('-')[0]
+    if primary not in REGIONAL_ALIASES:
+        language = primary
     language = {'iw':'he','in':'id'}.get(language,language)
     configured = configured or {}
     if not isinstance(configured, dict):

@@ -353,7 +353,7 @@ def fit_block(kind, fields, width, height, measure, layout=None):
         heading = fields['topic']
         require(len(heading)==1, f'{kind}: use the approved single-line short title above the metadata')
         metadata = fields['venue']+fields['date']
-        arabic = standard and kind == 'target_course' and layout.get('locale') == 'ar'
+        arabic = standard and kind == 'target_course' and layout.get('locale') in ('ar', 'ur')
         if arabic:
             metadata = fields['date'] + fields['venue']
         widths = [dimension(measure(line)) for line in metadata]

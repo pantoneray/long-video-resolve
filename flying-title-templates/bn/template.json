@@ -1,0 +1,119 @@
+{
+  "schema": "title-v1",
+  "locale": "bn",
+  "language": "孟加拉语（孟加拉国）",
+  "direction": "ltr",
+  "topic": {
+    "font": "Noto Sans Bengali",
+    "style": "Bold",
+    "px": 39,
+    "spacing": 0,
+    "space": 0
+  },
+  "metadata": {
+    "font": "Noto Sans Bengali",
+    "style": "Medium",
+    "px": 26,
+    "spacing": 0,
+    "space": 0
+  },
+  "speaker": {
+    "font": "Noto Sans Bengali",
+    "style": "SemiBold",
+    "px": 46,
+    "spacing": 0,
+    "space": 0,
+    "text": "খেনপো সোদারগ্যের বক্তব্য"
+  },
+  "badge": [
+    {
+      "font": "Noto Sans Bengali",
+      "style": "Bold",
+      "px": 36,
+      "spacing": 0,
+      "space": 0,
+      "text": "এআই দিয়ে তৈরি"
+    },
+    {
+      "font": "Noto Sans Bengali",
+      "style": "Regular",
+      "px": 25,
+      "spacing": 0,
+      "space": 2,
+      "text": "অনুবাদ ও ঠোঁটের সমন্বয়"
+    },
+    {
+      "font": "Noto Sans Bengali",
+      "style": "Regular",
+      "px": 25,
+      "spacing": 0,
+      "space": 2.8,
+      "text": "মূল বক্তব্য ও দৃশ্য বাস্তব"
+    }
+  ],
+  "gap": 9,
+  "examples": {
+    "short": {
+      "title": "সুখী জীবনের আসল রহস্য",
+      "venue": "ঢাকা বিশ্ববিদ্যালয়",
+      "date": "৫ মে ২০২৪",
+      "qa": "প্রশ্নোত্তর পর্ব"
+    },
+    "medium": {
+      "title": "জীবনে কীভাবে শান্তি খুঁজে পাব?",
+      "venue": "রাজশাহী বিশ্ববিদ্যালয়",
+      "date": "১২ আগস্ট ২০২৪",
+      "qa": "প্রশ্নোত্তর পর্ব"
+    },
+    "long": {
+      "title": "অন্যকে সাহায্য করলে আমরা কেন সুখ পাই?",
+      "venue": "বাংলাদেশ কৃষি বিশ্ববিদ্যালয়",
+      "date": "২২ অক্টোবর ২০২৪",
+      "qa": "প্রশ্নোত্তর পর্ব"
+    }
+  },
+  "font_dependencies": [
+    {
+      "family": "Noto Sans Bengali",
+      "style": "Bold",
+      "postscript": "NotoSansBengali-Bold",
+      "face_index": 0,
+      "variation_values": {
+        "2003265652": 700
+      },
+      "sha256": "dcd42978094e584a849c84a51450eeac40c8826057d566ea6d4b9627a403a05a",
+      "version": "3.011002"
+    },
+    {
+      "family": "Noto Sans Bengali",
+      "style": "Medium",
+      "postscript": "NotoSansBengali-Medium",
+      "face_index": 0,
+      "variation_values": {
+        "2003265652": 500
+      },
+      "sha256": "dcd42978094e584a849c84a51450eeac40c8826057d566ea6d4b9627a403a05a",
+      "version": "3.011002"
+    },
+    {
+      "family": "Noto Sans Bengali",
+      "style": "Regular",
+      "postscript": "NotoSansBengali-Regular",
+      "face_index": 0,
+      "variation_values": {},
+      "sha256": "dcd42978094e584a849c84a51450eeac40c8826057d566ea6d4b9627a403a05a",
+      "version": "3.011002"
+    },
+    {
+      "family": "Noto Sans Bengali",
+      "style": "SemiBold",
+      "postscript": "NotoSansBengali-SemiBold",
+      "face_index": 0,
+      "variation_values": {
+        "2003265652": 600
+      },
+      "sha256": "dcd42978094e584a849c84a51450eeac40c8826057d566ea6d4b9627a403a05a",
+      "version": "3.011002"
+    }
+  ]
+}
